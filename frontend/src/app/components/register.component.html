@@ -12,12 +12,13 @@
                 type="text"
                 formControlName="name"
                 class="form-control"
-                [class.is-invalid]="submitted && f['name'].errors"
+                [class.is-invalid]="(submitted || f['name'].touched) && f['name'].errors"
                 id="name"
                 placeholder="Enter your full name"
               />
-              <div class="invalid-feedback" *ngIf="submitted && f['name'].errors">
-                Name is required
+              <div class="invalid-feedback text-start" *ngIf="(submitted || f['name'].touched) && f['name'].errors">
+                <div *ngIf="f['name'].errors?.['required']">Full Name is required</div>
+                <div *ngIf="f['name'].errors?.['minlength']">Name must be at least 3 characters</div>
               </div>
             </div>
 
@@ -27,13 +28,13 @@
                 type="email"
                 formControlName="email"
                 class="form-control"
-                [class.is-invalid]="submitted && f['email'].errors"
+                [class.is-invalid]="(submitted || f['email'].touched) && f['email'].errors"
                 id="email"
                 placeholder="Enter your email"
               />
-              <div class="invalid-feedback" *ngIf="submitted && f['email'].errors">
-                <div *ngIf="f['email'].errors?.['required']">Email is required</div>
-                <div *ngIf="f['email'].errors?.['email']">Email must be valid</div>
+              <div class="invalid-feedback text-start" *ngIf="(submitted || f['email'].touched) && f['email'].errors">
+                <div *ngIf="f['email'].errors?.['required']">Email address is required</div>
+                <div *ngIf="f['email'].errors?.['email']">Please enter a valid email (e.g., user@example.com)</div>
               </div>
             </div>
 
@@ -43,12 +44,13 @@
                 type="tel"
                 formControlName="phone"
                 class="form-control"
-                [class.is-invalid]="submitted && f['phone'].errors"
+                [class.is-invalid]="(submitted || f['phone'].touched) && f['phone'].errors"
                 id="phone"
                 placeholder="Enter your phone number"
               />
-              <div class="invalid-feedback" *ngIf="submitted && f['phone'].errors">
-                Phone is required
+              <div class="invalid-feedback text-start" *ngIf="(submitted || f['phone'].touched) && f['phone'].errors">
+                <div *ngIf="f['phone'].errors?.['required']">Phone number is required</div>
+                <div *ngIf="f['phone'].errors?.['pattern']">Phone must be exactly 10 digits (numbers only)</div>
               </div>
             </div>
 
@@ -58,11 +60,11 @@
                 type="password"
                 formControlName="password"
                 class="form-control"
-                [class.is-invalid]="submitted && f['password'].errors"
+                [class.is-invalid]="(submitted || f['password'].touched) && f['password'].errors"
                 id="password"
                 placeholder="Enter your password (min 6 characters)"
               />
-              <div class="invalid-feedback" *ngIf="submitted && f['password'].errors">
+              <div class="invalid-feedback text-start" *ngIf="(submitted || f['password'].touched) && f['password'].errors">
                 <div *ngIf="f['password'].errors?.['required']">Password is required</div>
                 <div *ngIf="f['password'].errors?.['minlength']">Password must be at least 6 characters</div>
               </div>
@@ -70,7 +72,7 @@
 
             <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
 
-            <button type="submit" class="btn btn-primary w-100" [disabled]="loading">
+            <button type="submit" class="btn btn-primary w-100" [disabled]="loading || registerForm.invalid">
               <span *ngIf="!loading">Register</span>
               <span *ngIf="loading">
                 <span class="spinner-border spinner-border-sm me-2"></span>Loading...

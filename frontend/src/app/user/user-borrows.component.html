@@ -36,16 +36,28 @@
           <tbody>
             <tr *ngFor="let record of borrowRecords">
               <td class="ap-primary-cell">{{ record.book?.title }}</td>
-              <td>{{ record.book?.author }}</td>
-              <td class="ap-date-cell">{{ record.borrowDate | date: 'short' }}</td>
-              <td class="ap-date-cell">{{ record.dueDate | date: 'short' }}</td>
-              <td class="ap-date-cell">{{ record.returnDate ? (record.returnDate | date: 'short') : '-' }}</td>
+              <td class="ap-author-cell">{{ record.book?.author }}</td>
+              <td class="ap-date-cell">
+                <span class="ap-text-muted">{{ record.borrowDate | date: 'shortDate' }}</span>
+              </td>
+              <td class="ap-date-cell">
+                <span [class.ap-text-muted]="record.status === 'returned'">{{ record.dueDate | date: 'shortDate' }}</span>
+              </td>
+              <td class="ap-date-cell">
+                <span *ngIf="record.returnDate" class="ap-text-muted">
+                  {{ (record.returnDate < record.borrowDate) ? 'Invalid Date' : (record.returnDate | date: 'shortDate') }}
+                </span>
+                <span *ngIf="!record.returnDate" class="ap-muted">—</span>
+              </td>
               <td>
                 <span class="badge ap-badge" [ngClass]="getStatusBadgeClass(record.status)">
                   {{ record.status }}
                 </span>
               </td>
-              <td class="ap-numeric-cell">{{ record.fine > 0 ? '₹' + record.fine : '-' }}</td>
+              <td class="ap-numeric-cell">
+                <span *ngIf="record.fine > 0" class="ap-fine-amount">₹{{ record.fine }}</span>
+                <span *ngIf="!record.fine || record.fine <= 0" class="ap-no-fine">No fine</span>
+              </td>
               <td class="text-end">
                 <button
                   *ngIf="record.status === 'borrowed'"

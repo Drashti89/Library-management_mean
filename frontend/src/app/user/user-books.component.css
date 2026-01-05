@@ -120,44 +120,95 @@
   border-radius: 16px;
 }
 
-.modal-header,
-.modal-footer {
-  border-color: rgba(255,255,255,0.1);
+/* ===== GALLERY VIEW (POSTER AESTHETIC) ===== */
+.ap-card-gallery {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  padding: 0;
+  margin-bottom: 24px;
+  overflow: hidden; /* Ensure anything else is clipped */
+  box-shadow: none !important;
 }
 
-/* ===== BOOK COVER STYLES ===== */
-.ap-card-cover {
-  height: 280px;
-  width: 100%;
+.ap-gallery-cover {
   position: relative;
-  background: rgba(0,0,0,0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  aspect-ratio: 2/3;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px; /* Clean radius */
+  transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+  background: transparent; /* Prevent background bleeding */
+  line-height: 0; /* Eliminate text baseline gap */
+  font-size: 0; /* Eliminate text baseline gap */
+  box-shadow: none; /* Explicitly remove any shadow */
 }
 
-.ap-cover-img {
+.ap-gallery-img {
+  display: block; /* Fix: Remove inline baseline gap */
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
-.card:hover .ap-cover-img {
-  transform: scale(1.05);
+.ap-card-gallery:hover .ap-gallery-cover {
+  /* No shadow on hover as per user request */
+  box-shadow: none;
 }
 
-.ap-cover-placeholder {
-  font-size: 4rem;
-  color: rgba(255,255,255,0.1);
+.ap-card-gallery:hover .ap-gallery-img {
+  transform: scale(1.05); /* Elegant, subtle scale */
+}
+
+.ap-gallery-placeholder {
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(45deg, rgba(255,255,255,0.05), transparent);
+  font-size: 3.5rem;
+  color: rgba(255, 255, 255, 0.08); /* Lighter icon */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)); /* Lighter gradient */
 }
 
+.ap-gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top, 
+    rgba(0, 0, 0, 0.85) 0%, 
+    rgba(0, 0, 0, 0.3) 40%, 
+    transparent 100%
+  );
+  display: flex;
+  align-items: flex-end;
+  padding: 12px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.ap-card-gallery:hover .ap-gallery-overlay {
+  opacity: 1;
+}
+
+.ap-gallery-title {
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.3;
+}
+
+/* ===== MODAL IMPROVEMENTS ===== */
 .ap-modal-cover {
   width: 100%;
   aspect-ratio: 2/3;
@@ -165,8 +216,9 @@
   align-items: center;
   justify-content: center;
   background: rgba(0,0,0,0.1);
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
 }
 
 .ap-modal-cover img {
@@ -178,4 +230,91 @@
 .ap-modal-placeholder {
   font-size: 6rem;
   color: rgba(255,255,255,0.05);
+}
+
+/* ===== MODAL REFINEMENTS (FINAL POLISH) ===== */
+.ap-metadata-item {
+  margin-bottom: 24px; /* Uniform vertical rhythm */
+  display: flex;
+  flex-direction: column;
+}
+
+.ap-metadata-item:last-child {
+  margin-bottom: 0;
+}
+
+.ap-metadata-label {
+  color: rgba(255, 255, 255, 0.5) !important;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 6px; /* Precise gap between label and value */
+  display: block;
+}
+
+.ap-metadata-value {
+  color: #fff;
+  font-weight: 500;
+}
+
+.ap-metadata-value-muted {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+}
+
+.ap-category-badge {
+  background: rgba(13, 110, 253, 0.1);
+  color: #0d6efd;
+  border: 1px solid rgba(13, 110, 253, 0.2);
+  align-self: center; /* Center since parent is text-center */
+  padding: 6px 12px;
+  font-weight: 500;
+}
+
+.ap-availability-section {
+  padding-top: 24px; /* Matches sibling margin-bottom */
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ap-availability-value {
+  font-weight: 700;
+}
+
+.ap-description-text {
+  line-height: 1.8;
+  font-size: 0.95rem;
+  white-space: pre-line;
+  color: #cbd5e1; /* Replaced #e2e8f0 with a slightly more distinct grey */
+  margin-bottom: 0;
+}
+
+.ap-modal-content {
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-body {
+  overflow: hidden;
+  padding: 30px !important; /* Balanced internal padding */
+}
+
+.ap-modal-cover {
+  width: 100%;
+  max-height: 240px; /* Precise height for balance */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.ap-modal-cover img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
 }

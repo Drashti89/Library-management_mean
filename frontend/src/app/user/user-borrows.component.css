@@ -1,24 +1,25 @@
-table {/* Relying purely on global Enterprise UI Kit (ap-) from styles.css */
-  border-collapse: collapse;
+/* My Borrows Table Refinements */
+.ap-author-cell {
+  color: #ffffff !important; /* Matches ap-primary-cell (title) exactly */
+  font-weight: 500;
 }
 
-.badge {
-  padding: 5px 10px;
-  font-size: 12px;
+.ap-text-muted {
+  color: rgba(255, 255, 255, 0.4) !important; /* Muted for past/inactive dates */
 }
 
-.badge-primary {
-  background-color: #007bff;
+.ap-fine-amount {
+  color: #ffc107; /* Amber highlight for fines */
+  font-weight: 600;
 }
 
-.badge-success {
-  background-color: #28a745;
+.ap-no-fine {
+  color: rgba(255, 255, 255, 0.25); /* Subtle placeholder */
+  font-style: italic;
+  font-size: 0.85rem;
 }
 
-.badge-danger {
-  background-color: #dc3545;
-}
-
-.btn-sm {
-  padding: 5px 10px;
+.ap-badge {
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
 }

@@ -45,55 +45,22 @@
       </p>
     </div>
 
-    <div *ngFor="let book of books" class="col-sm-6 col-md-4 col-xl-3">
-      <div class="card h-100 ap-card overflow-hidden">
-        <!-- Book Cover Image Section -->
-        <div class="ap-card-cover">
-          <img *ngIf="book.coverImage" [src]="getBookImageUrl(book.coverImage)" [alt]="book.title" class="ap-cover-img" />
-          <div *ngIf="!book.coverImage" class="ap-cover-placeholder">
+    <div *ngFor="let book of books" class="col-sm-6 col-md-4 col-xl-2">
+      <div 
+        class="ap-card-gallery"
+        (click)="openBookDetails(book)"
+        data-bs-toggle="modal"
+        data-bs-target="#bookDetailsModal"
+      >
+        <!-- Gallery Cover Image -->
+        <div class="ap-gallery-cover">
+          <img *ngIf="book.coverImage" [src]="getBookImageUrl(book.coverImage)" [alt]="book.title" class="ap-gallery-img" />
+          <div *ngIf="!book.coverImage" class="ap-gallery-placeholder">
             <i class="bi bi-book-half"></i>
           </div>
-        </div>
-        <div class="card-body p-4 d-flex flex-column">
-          <div class="mb-3 d-flex justify-content-between align-items-start">
-            <h5 class="card-title ap-primary-cell mb-0">{{ book.title }}</h5>
-          </div>
-          <p class="card-text text-muted mb-2"><i class="bi bi-person me-2"></i>{{ book.author }}</p>
-          <div class="mb-4 d-flex justify-content-between align-items-center">
-            <span class="badge bg-secondary bg-opacity-10 text-info border border-info border-opacity-25 px-2 py-1">
-              {{ book.category?.name }}
-            </span>
-            <button 
-              class="btn btn-link text-info p-0 text-decoration-none" 
-              style="font-size: 0.85rem;"
-              (click)="openBookDetails(book)"
-              data-bs-toggle="modal"
-              data-bs-target="#bookDetailsModal"
-            >
-              View Details
-            </button>
-          </div>
-          
-          <div class="mt-auto pt-3 border-top border-white border-opacity-10">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <small class="text-muted">Available</small>
-              <span class="fw-bold" [class.text-success]="book.availableCopies > 0" [class.text-danger]="book.availableCopies === 0">
-                {{ book.availableCopies }} / {{ book.totalCopies }}
-              </span>
-            </div>
-            
-            <button
-              *ngIf="book.availableCopies > 0"
-              class="btn ap-action-btn w-100 justify-content-center"
-              (click)="openBorrowModal(book)"
-              data-bs-toggle="modal"
-              data-bs-target="#borrowModal"
-            >
-              <i class="bi bi-bookmark-plus me-2"></i>Borrow
-            </button>
-            <button *ngIf="book.availableCopies === 0" class="btn btn-secondary w-100 opacity-50" disabled>
-              <i class="bi bi-slash-circle me-2"></i>Not Available
-            </button>
+          <!-- Title Overlay -->
+          <div class="ap-gallery-overlay">
+            <h6 class="ap-gallery-title">{{ book.title }}</h6>
           </div>
         </div>
       </div>
@@ -116,12 +83,29 @@
         </div>
         <div>
           <label for="dueDate" class="form-label text-muted">Select Return Date</label>
-          <input type="date" class="form-control ap-input" id="dueDate" [(ngModel)]="dueDate" />
+          <input 
+            type="date" 
+            class="form-control ap-input" 
+            [class.is-invalid]="dateError"
+            id="dueDate" 
+            [(ngModel)]="dueDate" 
+            [min]="minReturnDate"
+            (change)="validateReturnDate()"
+          />
+          <div class="invalid-feedback text-start d-block" *ngIf="dateError">
+            {{ dateError }}
+          </div>
         </div>
       </div>
       <div class="modal-footer border-0 pt-0 pb-4 justify-content-center">
         <button type="button" class="btn ap-action-btn bg-opacity-10 border-white border-opacity-10 text-muted px-4 me-2" data-bs-dismiss="modal">Cancel</button>
-        <button type="button" class="btn ap-action-btn btn-primary px-5" (click)="borrowBook()" data-bs-dismiss="modal">
+        <button 
+          type="button" 
+          class="btn ap-action-btn btn-primary px-5" 
+          (click)="borrowBook()" 
+          [disabled]="!dueDate || dateError"
+          data-bs-dismiss="modal"
+        >
           Confirm Borrow
         </button>
       </div>
@@ -150,12 +134,23 @@
                 </div>
               </div>
               <div class="text-center pb-2">
-                <div class="mb-2">
-                  <small class="text-muted d-block">Author</small>
-                  <span class="text-white">{{ selectedBook?.author }}</span>
+                <div class="ap-metadata-item">
+                  <small class="ap-metadata-label">Author</small>
+                  <span class="ap-metadata-value">{{ selectedBook?.author }}</span>
                 </div>
-                <div>
-                  <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25">{{ selectedBook?.category?.name }}</span>
+                <div class="ap-metadata-item">
+                  <small class="ap-metadata-label">Category</small>
+                  <span class="badge ap-category-badge">{{ selectedBook?.category?.name }}</span>
+                </div>
+                <div class="ap-metadata-item" *ngIf="selectedBook?.isbn">
+                  <small class="ap-metadata-label">ISBN</small>
+                  <span class="ap-metadata-value-muted">{{ selectedBook.isbn }}</span>
+                </div>
+                <div class="ap-metadata-item ap-availability-section">
+                  <small class="ap-metadata-label">Availability</small>
+                  <span class="ap-availability-value" [class.text-success]="selectedBook?.availableCopies > 0" [class.text-danger]="selectedBook?.availableCopies === 0">
+                    {{ selectedBook?.availableCopies }} / {{ selectedBook?.totalCopies }} Available
+                  </span>
                 </div>
               </div>
             </div>
@@ -163,7 +158,7 @@
           <div class="col-md-8">
             <div class="p-4 rounded-4 h-100" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);">
               <h6 class="text-white mb-3 fw-bold"><i class="bi bi-info-circle me-2 text-primary"></i>Description</h6>
-              <p class="text-muted mb-0" style="line-height: 1.8; font-size: 0.95rem; white-space: pre-line;">
+              <p class="ap-description-text">
                 {{ selectedBook?.description || 'No description available for this book.' }}
               </p>
             </div>

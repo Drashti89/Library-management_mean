@@ -14,6 +14,8 @@ export class UserBooksComponent implements OnInit {
   searchQuery = '';
   selectedBook: any = null;
   dueDate = '';
+  minReturnDate = '';
+  dateError = '';
   baseUrl = 'http://localhost:5000';
 
   getBookImageUrl(coverImage: string | null | undefined): string | null {
@@ -87,7 +89,31 @@ export class UserBooksComponent implements OnInit {
 
   openBorrowModal(book: any): void {
     this.selectedBook = book;
+    // Set minimum date to tomorrow
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    this.minReturnDate = tomorrow.toISOString().split('T')[0];
+    // Default to 14 days from now
     this.dueDate = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+    this.dateError = '';
+  }
+
+  validateReturnDate(): void {
+    if (!this.dueDate) {
+      this.dateError = 'Please select a return date';
+      return;
+    }
+    
+    const selectedDate = new Date(this.dueDate);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    selectedDate.setHours(0, 0, 0, 0);
+    
+    if (selectedDate <= today) {
+      this.dateError = 'Return date must be after today\'s date';
+    } else {
+      this.dateError = '';
+    }
   }
 
   openBookDetails(book: any): void {
@@ -95,8 +121,16 @@ export class UserBooksComponent implements OnInit {
   }
 
   borrowBook(): void {
+    // Validate date before proceeding
+    this.validateReturnDate();
+    
     if (!this.selectedBook || !this.dueDate) {
       this.triggerPopup('error', 'Missing Information', 'Please select a valid due date before borrowing.');
+      return;
+    }
+    
+    if (this.dateError) {
+      this.triggerPopup('error', 'Invalid Date', this.dateError);
       return;
     }
 
