@@ -58,6 +58,7 @@ exports.addBook = async (req, res) => {
       totalCopies,
       availableCopies: totalCopies,
       location,
+      coverImage: req.file ? `/uploads/${req.file.filename}` : '',
     });
 
     await book.save();
@@ -65,6 +66,19 @@ exports.addBook = async (req, res) => {
 
     res.status(201).json({ message: 'Book added successfully', book });
   } catch (error) {
+    console.error('DEBUG: addBook error:', error);
+    
+    // Check if it's a Mongoose validation error
+    if (error.name === 'ValidationError') {
+      const messages = Object.values(error.errors).map(val => val.message);
+      return res.status(400).json({ message: 'Validation failed', errors: messages });
+    }
+    
+    // Check for duplicate ISBN
+    if (error.code === 11000) {
+      return res.status(400).json({ message: 'A book with this ISBN already exists' });
+    }
+
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 };
@@ -72,11 +86,22 @@ exports.addBook = async (req, res) => {
 // Update book (Admin only)
 exports.updateBook = async (req, res) => {
   try {
-    const { title, author, isbn, category, publisher, publicationYear, description, totalCopies, location } = req.body;
+    // Collect all fields from request body
+    const updateData = { ...req.body };
+
+    // Remove fields that should not be updated manually or could cause errors
+    delete updateData.coverImage;
+    delete updateData._id;
+    delete updateData.__v;
+
+    // Only update coverImage if a new file is uploaded
+    if (req.file) {
+      updateData.coverImage = `/uploads/${req.file.filename}`;
+    }
 
     const book = await Book.findByIdAndUpdate(
       req.params.id,
-      { title, author, isbn, category, publisher, publicationYear, description, totalCopies, location },
+      { $set: updateData },
       { new: true, runValidators: true }
     ).populate('category');
 
@@ -86,6 +111,19 @@ exports.updateBook = async (req, res) => {
 
     res.status(200).json({ message: 'Book updated successfully', book });
   } catch (error) {
+    console.error('DEBUG: updateBook error:', error);
+
+    // Check if it's a Mongoose validation error
+    if (error.name === 'ValidationError') {
+      const messages = Object.values(error.errors).map(val => val.message);
+      return res.status(400).json({ message: 'Validation failed', errors: messages });
+    }
+
+    // Check for duplicate ISBN
+    if (error.code === 11000) {
+      return res.status(400).json({ message: 'A book with this ISBN already exists' });
+    }
+
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 };

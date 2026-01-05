@@ -14,6 +14,16 @@ export class AdminBooksComponent implements OnInit {
   loading = false;
   showForm = false;
   editingId: string | null = null;
+  imagePreview: string | null = null;
+  baseUrl = 'http://localhost:5000';
+  selectedFile: File | null = null;
+
+  getBookImageUrl(coverImage: string | null | undefined): string | null {
+    if (!coverImage) return null;
+    if (coverImage.startsWith('http') || coverImage.startsWith('data:')) return coverImage;
+    const path = coverImage.startsWith('/') ? coverImage : `/${coverImage}`;
+    return `${this.baseUrl}${path}`;
+  }
   
   popupState = {
     isVisible: false,
@@ -46,7 +56,8 @@ export class AdminBooksComponent implements OnInit {
       publicationYear: [''],
       description: [''],
       totalCopies: [1, Validators.required],
-      location: ['']
+      location: [''],
+      coverImage: ['']
     });
   }
 
@@ -85,6 +96,35 @@ export class AdminBooksComponent implements OnInit {
     if (!this.showForm) {
       this.bookForm.reset();
       this.editingId = null;
+      this.imagePreview = null;
+      this.selectedFile = null;
+    }
+  }
+
+  onFileSelected(event: any): void {
+    const file = event.target.files[0];
+    if (file) {
+      // Validate file type
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg'];
+      if (!allowedTypes.includes(file.type)) {
+        this.triggerPopup('error', 'Invalid File', 'Please upload a JPG, JPEG or PNG image.');
+        return;
+      }
+
+      // Validate file size (2MB)
+      if (file.size > 2 * 1024 * 1024) {
+        this.triggerPopup('error', 'File Too Large', 'Image size should be less than 2MB.');
+        return;
+      }
+
+      this.selectedFile = file;
+
+      // Show preview
+      const reader = new FileReader();
+      reader.onload = () => {
+        this.imagePreview = reader.result as string;
+      };
+      reader.readAsDataURL(file);
     }
   }
 
@@ -93,7 +133,20 @@ export class AdminBooksComponent implements OnInit {
       return;
     }
 
-    const formData = this.bookForm.value;
+    const formData = new FormData();
+    const formValues = this.bookForm.value;
+
+    // Append all form fields to FormData
+    Object.keys(formValues).forEach(key => {
+      if (key !== 'coverImage') {
+        formData.append(key, formValues[key]);
+      }
+    });
+
+    // Append the file if selected
+    if (this.selectedFile) {
+      formData.append('coverImage', this.selectedFile);
+    }
 
     if (this.editingId) {
       this.bookService.updateBook(this.editingId, formData).subscribe({
@@ -131,8 +184,11 @@ export class AdminBooksComponent implements OnInit {
       publicationYear: book.publicationYear,
       description: book.description,
       totalCopies: book.totalCopies,
-      location: book.location
+      location: book.location,
+      coverImage: book.coverImage || ''
     });
+    
+    this.imagePreview = this.getBookImageUrl(book.coverImage);
     this.showForm = true;
   }
 

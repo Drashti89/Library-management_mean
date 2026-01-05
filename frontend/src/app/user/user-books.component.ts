@@ -14,6 +14,15 @@ export class UserBooksComponent implements OnInit {
   searchQuery = '';
   selectedBook: any = null;
   dueDate = '';
+  baseUrl = 'http://localhost:5000';
+
+  getBookImageUrl(coverImage: string | null | undefined): string | null {
+    if (!coverImage) return null;
+    if (coverImage.startsWith('http') || coverImage.startsWith('data:')) return coverImage;
+    // Prepend baseUrl and ensure no double slashes
+    const path = coverImage.startsWith('/') ? coverImage : `/${coverImage}`;
+    return `${this.baseUrl}${path}`;
+  }
 
   popupState = {
     isVisible: false,

@@ -85,6 +85,36 @@
             <label for="location" class="form-label">Location</label>
             <input type="text" formControlName="location" class="form-control" id="location" />
           </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Book Cover</label>
+            <div class="d-flex align-items-center gap-3">
+              <div class="flex-grow-1">
+                <input 
+                  type="file" 
+                  class="form-control" 
+                  (change)="onFileSelected($event)" 
+                  accept=".jpg,.jpeg,.png"
+                />
+                <small class="text-muted">Max size: 2MB. Format: JPG, PNG, JPEG</small>
+              </div>
+              <div *ngIf="imagePreview" class="position-relative">
+                <img 
+                  [src]="imagePreview" 
+                  alt="Preview" 
+                  class="rounded border shadow-sm"
+                  style="width: 60px; height: 80px; object-fit: cover;"
+                />
+                <button 
+                  type="button"
+                  class="btn btn-sm btn-danger position-absolute top-0 start-100 translate-middle rounded-circle p-0"
+                  style="width: 20px; height: 20px; line-height: 1;"
+                  (click)="imagePreview = null; bookForm.patchValue({coverImage: ''})"
+                >
+                  <i class="bi bi-x" style="font-size: 14px;"></i>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="mb-3">

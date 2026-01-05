@@ -30,22 +30,34 @@ export class BookService {
   }
 
   addBook(bookData: any): Observable<any> {
-    return this.http.post(this.apiUrl, bookData, this.getHeaders());
+    const options = bookData instanceof FormData ? this.getAuthHeaders() : this.getHeaders();
+    return this.http.post(this.apiUrl, bookData, options);
   }
 
   updateBook(id: string, bookData: any): Observable<any> {
-    return this.http.put(`${this.apiUrl}/${id}`, bookData, this.getHeaders());
+    const options = bookData instanceof FormData ? this.getAuthHeaders() : this.getHeaders();
+    return this.http.put(`${this.apiUrl}/${id}`, bookData, options);
   }
 
   deleteBook(id: string): Observable<any> {
     return this.http.delete(`${this.apiUrl}/${id}`, this.getHeaders());
   }
 
-  private getHeaders(): any {
+  private getAuthHeaders(): any {
     const token = this.authService.getToken();
     return {
       headers: new HttpHeaders({
         'Authorization': `Bearer ${token}`
+      })
+    };
+  }
+
+  private getHeaders(): any {
+    const token = this.authService.getToken();
+    return {
+      headers: new HttpHeaders({
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
       })
     };
   }
