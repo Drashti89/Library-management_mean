@@ -1,0 +1,101 @@
+import { Component, OnInit } from '@angular/core';
+import { BookService, BorrowService, CategoryService } from '../services';
+
+@Component({
+  selector: 'app-user-books',
+  templateUrl: './user-books.component.html',
+  styleUrls: ['./user-books.component.css']
+})
+export class UserBooksComponent implements OnInit {
+  books: any[] = [];
+  categories: any[] = [];
+  loading = false;
+  selectedCategory = '';
+  searchQuery = '';
+  selectedBook: any = null;
+  dueDate = '';
+
+  popupState = {
+    isVisible: false,
+    type: 'success',
+    title: '',
+    message: '',
+    isConfirm: false,
+    onConfirm: () => {}
+  };
+
+  triggerPopup(type: string, title: string, message: string, isConfirm = false, onConfirm = () => {}) {
+    this.popupState = { isVisible: true, type, title, message, isConfirm, onConfirm };
+  }
+
+  closePopup() {
+    this.popupState.isVisible = false;
+  }
+
+  constructor(
+    private bookService: BookService,
+    private categoryService: CategoryService,
+    private borrowService: BorrowService
+  ) {}
+
+  ngOnInit(): void {
+    this.loadBooks();
+    this.loadCategories();
+  }
+
+  loadBooks(): void {
+    this.loading = true;
+    this.bookService.getAllBooks(this.selectedCategory, this.searchQuery).subscribe({
+      next: (response: any) => {
+        this.books = response;
+        this.loading = false;
+      },
+      error: (err: any) => {
+        console.error('Error loading books:', err);
+        this.loading = false;
+      }
+    });
+  }
+
+  loadCategories(): void {
+    this.categoryService.getAllCategories().subscribe({
+      next: (response: any) => {
+        this.categories = response;
+      },
+      error: (err: any) => {
+        console.error('Error loading categories:', err);
+      }
+    });
+  }
+
+  onCategoryChange(): void {
+    this.loadBooks();
+  }
+
+  onSearch(): void {
+    this.loadBooks();
+  }
+
+  openBorrowModal(book: any): void {
+    this.selectedBook = book;
+    this.dueDate = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+  }
+
+  borrowBook(): void {
+    if (!this.selectedBook || !this.dueDate) {
+      this.triggerPopup('error', 'Missing Information', 'Please select a valid due date before borrowing.');
+      return;
+    }
+
+    this.borrowService.borrowBook(this.selectedBook._id, this.dueDate).subscribe({
+      next: (response: any) => {
+        this.triggerPopup('success', 'Borrowing Successful', 'The book has been reserved for you. Please collect it from the library.');
+        this.selectedBook = null;
+        this.loadBooks();
+      },
+      error: (err: any) => {
+        this.triggerPopup('error', 'Action Failed', err.error.message || 'There was an error processing your borrow request.');
+      }
+    });
+  }
+}

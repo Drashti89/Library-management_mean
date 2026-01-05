@@ -1,0 +1,182 @@
+<div class="container-fluid ap-v-spacing">
+  <!-- Header Section -->
+  <div class="ap-header-container mb-5">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center">
+        <i class="bi bi-journal-text ap-header-icon me-3"></i>
+        <h1 class="ap-title mb-0">Manage Books</h1>
+      </div>
+      <button class="btn ap-action-btn" [ngClass]="showForm ? 'btn-cancel' : 'btn-success'" (click)="toggleForm()" >
+        <i class="bi" [ngClass]="showForm ? 'bi-x-circle' : 'bi-plus-circle'"></i>
+        <span class="ms-2">{{ showForm ? 'Cancel' : 'Add New Book' }}</span>
+      </button>
+    </div>
+    <div class="ap-divider"></div>
+  </div>
+
+  <div *ngIf="showForm" class="ap-section-header mb-4">
+    <span class="ap-section-label">{{ editingId ? 'Update Information' : 'New Entry' }}</span>
+  </div>
+
+  <div *ngIf="showForm" class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">{{ editingId ? 'Edit Book' : 'Add New Book' }}</h5>
+      <form [formGroup]="bookForm" (ngSubmit)="onSubmit()">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input
+              type="text"
+              formControlName="title"
+              class="form-control"
+              [class.is-invalid]="f['title'].invalid"
+              id="title"
+            />
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="author" class="form-label">Author</label>
+            <input
+              type="text"
+              formControlName="author"
+              class="form-control"
+              [class.is-invalid]="f['author'].invalid"
+              id="author"
+            />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="isbn" class="form-label">ISBN</label>
+            <input type="text" formControlName="isbn" class="form-control" id="isbn" />
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="category" class="form-label">Category</label>
+            <select formControlName="category" class="form-select" [class.is-invalid]="f['category'].invalid">
+              <option value="">Select Category</option>
+              <option *ngFor="let cat of categories" [value]="cat._id">{{ cat.name }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="publisher" class="form-label">Publisher</label>
+            <input type="text" formControlName="publisher" class="form-control" id="publisher" />
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="publicationYear" class="form-label">Publication Year</label>
+            <input type="number" formControlName="publicationYear" class="form-control" id="publicationYear" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="totalCopies" class="form-label">Total Copies</label>
+            <input
+              type="number"
+              formControlName="totalCopies"
+              class="form-control"
+              [class.is-invalid]="f['totalCopies'].invalid"
+              id="totalCopies"
+            />
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="location" class="form-label">Location</label>
+            <input type="text" formControlName="location" class="form-control" id="location" />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea
+            formControlName="description"
+            class="form-control"
+            id="description"
+            rows="3"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">{{ editingId ? 'Update' : 'Add' }} Book</button>
+      </form>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border"></div>
+  </div>
+
+  <div *ngIf="!loading && books.length === 0" class="alert alert-info">
+    No books found.
+  </div>
+
+  <div *ngIf="!loading && !showForm">
+    <!-- Section Header -->
+    <div class="ap-section-header mb-4">
+      <span class="ap-section-label">Book Inventory</span>
+    </div>
+
+    <!-- Table Wrapper -->
+    <div class="ap-content-wrapper p-4">
+      <div *ngIf="books.length === 0" class="alert alert-info">
+        No books found.
+      </div>
+
+      <div *ngIf="books.length > 0" class="table-responsive">
+        <table class="table table-striped ap-table-refinement">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Category</th>
+              <th>Copies</th>
+              <th>Available</th>
+              <th>Location</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let book of books">
+              <td class="ap-primary-cell">{{ book.title }}</td>
+              <td>{{ book.author }}</td>
+              <td class="ap-category-cell">{{ book.category?.name }}</td>
+              <td>{{ book.totalCopies }}</td>
+              <td class="ap-numeric-cell">{{ book.availableCopies }}</td>
+              <td class="ap-mono-cell">{{ book.location }}</td>
+              <td class="text-end">
+                <div class="d-flex justify-content-end gap-2 px-2">
+                  <button class="btn act-icon-btn act-edit-btn" (click)="editBook(book)" title="Edit Book">
+                    <i class="bi bi-pencil"></i>
+                  </button>
+                  <button class="btn act-icon-btn act-delete-btn" (click)="deleteBook(book._id)" title="Delete Book">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Custom Popup Overlay -->
+  <div class="ui-popup-overlay" *ngIf="popupState.isVisible">
+    <div class="ui-popup-box">
+      <i class="bi ui-popup-icon" [ngClass]="{
+        'bi-check-circle-fill success': popupState.type === 'success',
+        'bi-exclamation-triangle-fill error': popupState.type === 'error',
+        'bi-question-circle-fill confirm': popupState.type === 'confirm'
+      }"></i>
+      <h3 class="ui-popup-title">{{ popupState.title }}</h3>
+      <p class="ui-popup-message">{{ popupState.message }}</p>
+      
+      <div class="ui-popup-actions">
+        <button class="ui-popup-btn secondary" (click)="closePopup()" *ngIf="popupState.isConfirm">Cancel</button>
+        <button class="ui-popup-btn primary" (click)="popupState.isConfirm ? popupState.onConfirm() : null; closePopup()">
+          {{ popupState.isConfirm ? 'Yes, Delete' : 'OK' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

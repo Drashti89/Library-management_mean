@@ -1,0 +1,250 @@
+/* =========================
+   STAT CARDS
+========================= */
+.stat-card {
+  border: none;
+  border-radius: var(--border-radius);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: var(--box-shadow);
+}
+
+/* top accent strip */
+.stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+}
+
+/* hover effect (clean, no glow) */
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+/* gradient backgrounds */
+.stat-card:nth-child(1) {
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+}
+
+.stat-card:nth-child(2) {
+  background: linear-gradient(
+    135deg,
+    var(--danger-color),
+    var(--warning-color)
+  );
+}
+
+.stat-card:nth-child(3) {
+  background: linear-gradient(
+    135deg,
+    var(--success-color),
+    var(--info-color)
+  );
+}
+
+.stat-card:nth-child(4) {
+  background: linear-gradient(
+    135deg,
+    var(--warning-color),
+    var(--danger-color)
+  );
+}
+
+/* card content */
+.stat-card .card-body {
+  padding: 1.5rem;
+}
+
+.stat-card .card-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.stat-card .display-4 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-top: 0.75rem;
+}
+
+/* =========================
+   QUICK ACTIONS
+========================= */
+.btn-group {
+  margin-top: 1.5rem;
+}
+
+/* base button style */
+.btn-group .btn {
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  border: none;
+  margin-right: 10px;
+  padding: 10px 20px;
+  font-weight: 600;
+  color: #fff;
+
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* hover — NO glow, NO line */
+.btn-group .btn:hover {
+  background: #334155;            /* subtle slate */
+  transform: translateY(-1px);    /* clear hover feel */
+}
+
+/* kill bootstrap glow / focus ring */
+.btn-group .btn:focus,
+.btn-group .btn:active,
+.btn-group .btn:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* =========================
+   REMOVE DEFAULT BOOTSTRAP HOVER
+========================= */
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  box-shadow: none !important;
+}
+
+/* REMOVE UNDERLINE FROM QUICK ACTION LINKS */
+.btn-group .btn,
+.btn-group .btn:hover,
+.btn-group .btn:focus,
+.btn-group .btn:active,
+.btn-group .btn:visited {
+  text-decoration: none !important;
+}
+
+/* QUICK ACTION BUTTONS – PREMIUM HOVER */
+.btn-group .btn {
+  background: linear-gradient(
+    135deg,
+    var(--primary-color),
+    var(--secondary-color)
+  );
+  border: none;
+  margin-right: 10px;
+  padding: 10px 20px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+
+  transition: 
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.btn-group .btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.btn-group .btn:focus,
+.btn-group .btn:active,
+.btn-group .btn:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* =========================
+   PREMIUM ADMIN UI ENHANCEMENTS
+   (Scoped classes)
+========================= */
+.ap-v-spacing {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.ap-header-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.ap-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.ap-header-icon {
+  font-size: 2.2rem;
+  color: var(--accent-color);
+  filter: drop-shadow(0 0 8px rgba(26, 188, 156, 0.3));
+}
+
+.ap-divider {
+  height: 2px;
+  width: 80px;
+  background: var(--accent-color);
+  border-radius: 1px;
+  margin-top: 8px;
+}
+
+.ap-section-header {
+  border-left: 4px solid var(--accent-color);
+  padding-left: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.ap-section-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.ap-actions-wrapper {
+  background: rgba(15, 23, 42, 0.45); /* standardized grounded background */
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.25);
+}
+
+.ap-subtitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #ffffff;
+  opacity: 0.9;
+}
+
+.ap-action-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 24px !important;
+  border-radius: 10px !important;
+  font-size: 0.95rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.ap-loading-box {
+  padding: 4rem 0;
+}

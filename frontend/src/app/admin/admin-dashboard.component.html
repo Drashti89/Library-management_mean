@@ -1,0 +1,86 @@
+<div class="container-fluid ap-v-spacing">
+  <!-- Header Section -->
+  <div class="ap-header-container mb-5">
+    <div class="d-flex align-items-center mb-2">
+      <i class="bi bi-speedometer2 ap-header-icon me-3"></i>
+      <h1 class="ap-title mb-0">Admin Dashboard</h1>
+    </div>
+    <div class="ap-divider"></div>
+  </div>
+
+  <div *ngIf="loading" class="text-center ap-loading-box">
+    <div class="spinner-border text-primary"></div>
+  </div>
+
+  <div *ngIf="!loading">
+    <!-- Stats Section -->
+    <div class="ap-section-header mb-4">
+      <span class="ap-section-label">System Overview</span>
+    </div>
+    
+    <div class="row">
+      <div class="col-md-3 mb-4">
+        <div class="card shadow stat-card">
+          <div class="card-body">
+            <h5 class="card-title">Total Books</h5>
+            <p class="card-text display-4">{{ stats.totalBooks }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <div class="card shadow stat-card">
+          <div class="card-body">
+            <h5 class="card-title">Total Users</h5>
+            <p class="card-text display-4">{{ stats.totalUsers }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <div class="card shadow stat-card">
+          <div class="card-body">
+            <h5 class="card-title">Active Borrows</h5>
+            <p class="card-text display-4 text-primary">{{ stats.activeBorrows }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <div class="card shadow stat-card">
+          <div class="card-body">
+            <h5 class="card-title">Overdue Borrows</h5>
+            <p class="card-text display-4 text-danger">{{ stats.overdueBorrows }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions Section -->
+    <div class="ap-section-header mt-5 mb-4">
+      <span class="ap-section-label">Navigation & Management</span>
+    </div>
+
+    <div class="row">
+      <div class="col-md-12">
+        <div class="ap-actions-wrapper p-4">
+          <h3 class="mb-4 ap-subtitle">Quick Access</h3>
+          <div class="btn-group" role="group">
+            <a href="/admin/books" class="btn btn-primary ap-action-btn">
+              <i class="bi bi-journal-text me-2"></i> Manage Books
+            </a>
+            <a href="/admin/users" class="btn btn-primary ap-action-btn">
+              <i class="bi bi-people me-2"></i> Manage Users
+            </a>
+            <a href="/admin/borrows" class="btn btn-primary ap-action-btn">
+              <i class="bi bi-clipboard-data me-2"></i> Borrow Records
+            </a>
+            <a href="/admin/categories" class="btn btn-primary ap-action-btn">
+              <i class="bi bi-collection me-2"></i> Manage Categories
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

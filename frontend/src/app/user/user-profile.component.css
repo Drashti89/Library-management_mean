@@ -1,0 +1,108 @@
+.card {.up-profile-card {
+  background: rgba(15, 23, 42, 0.45) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 20px !important;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3) !important;
+}
+
+.up-field-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent-color);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.up-readonly-field {
+  background: rgba(15, 23, 42, 0.6) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  opacity: 1 !important; /* fix bootstrap opacity */
+  font-family: 'Segoe UI Mono', monospace;
+  letter-spacing: 0.5px;
+  padding: 12px 18px !important;
+  border-radius: 12px !important;
+  font-weight: 600;
+}
+
+.up-stats-label {
+  color: #94a3b8;
+  font-size: 0.85rem;
+  margin-bottom: 5px;
+}
+
+.card-title {
+  font-weight: 700 !important;
+  letter-spacing: 0.5px;
+  color: #ffffff !important;
+}
+
+.form-control:not(.up-readonly-field) {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+  padding: 12px 18px !important;
+}
+
+.form-control:focus {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: var(--accent-color) !important;
+  box-shadow: 0 0 0 4px rgba(26, 188, 156, 0.1) !important;
+}
+  border-radius: var(--border-radius);
+  border: none;
+  box-shadow: var(--box-shadow);
+  transition: var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card-header {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: white;
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+  padding: 1.5rem;
+}
+
+.card-body {
+  padding: 2rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  border: none;
+  padding: 12px 20px;
+  font-weight: 600;
+  margin-right: 10px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, var(--success-color) 0%, var(--info-color) 100%);
+  border: none;
+}
+
+.btn-success:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(79, 172, 254, 0.4);
+}
+
+.profile-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid white;
+  box-shadow: var(--box-shadow);
+}

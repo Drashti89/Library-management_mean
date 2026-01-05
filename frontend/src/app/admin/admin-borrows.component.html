@@ -1,0 +1,109 @@
+<div class="container-fluid ap-v-spacing">
+  <!-- Header Section -->
+  <div class="ap-header-container mb-5">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center">
+        <i class="bi bi-clipboard-data-fill ap-header-icon me-3"></i>
+        <h1 class="ap-title mb-0">Borrow Records</h1>
+      </div>
+      <div class="ap-filter-wrapper">
+        <select class="form-select ap-select" [(ngModel)]="filterStatus" (change)="onFilterChange()">
+          <option value="">All Records</option>
+          <option value="borrowed">Borrowed</option>
+          <option value="returned">Returned</option>
+          <option value="overdue">Overdue</option>
+        </select>
+      </div>
+    </div>
+    <p class="ap-subtitle mt-2">Monitor book circulation, track due dates, and manage fine settlements.</p>
+    <div class="ap-divider"></div>
+  </div>
+
+  <div *ngIf="loading" class="text-center ap-loading-box">
+    <div class="spinner-border text-primary"></div>
+  </div>
+
+  <div *ngIf="!loading">
+    <!-- Section Header -->
+    <div class="ap-section-header mb-4">
+      <span class="ap-section-label">Circulation Data</span>
+    </div>
+
+    <!-- Table Wrapper -->
+    <div class="ap-content-wrapper p-4">
+      <div *ngIf="borrowRecords.length === 0" class="alert alert-info">
+        No borrow records found.
+      </div>
+
+      <div *ngIf="borrowRecords.length > 0" class="table-responsive">
+        <table class="table table-striped ap-table-refinement">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Book</th>
+              <th>Member ID</th>
+              <th>Borrow Date</th>
+              <th>Due Date</th>
+              <th>Return Date</th>
+              <th>Status</th>
+              <th>Fine</th>
+              <th>Paid</th>
+              <th class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let record of borrowRecords">
+              <td class="ap-primary-cell">{{ record.user?.name }}</td>
+              <td class="ap-primary-cell">{{ record.book?.title }}</td>
+              <td class="ap-mono-cell">{{ record.user?.memberId }}</td>
+              <td class="ap-date-cell">{{ record.borrowDate | date: 'short' }}</td>
+              <td class="ap-date-cell">{{ record.dueDate | date: 'short' }}</td>
+              <td class="ap-date-cell">{{ record.returnDate ? (record.returnDate | date: 'short') : '-' }}</td>
+              <td>
+                <span class="badge" [ngClass]="getStatusBadgeClass(record.status)">
+                  {{ record.status }}
+                </span>
+              </td>
+              <td class="ap-numeric-cell">{{ record.fine > 0 ? '₹' + record.fine : '-' }}</td>
+              <td>
+                <span class="badge" [ngClass]="record.finePaid ? 'badge-success' : 'badge-warning'">
+                  {{ record.finePaid ? 'Paid' : 'Pending' }}
+                </span>
+              </td>
+              <td class="text-end">
+                <button
+                  *ngIf="record.fine > 0 && !record.finePaid"
+                  class="btn btn-sm btn-info ap-action-btn"
+                  (click)="payFine(record._id)"
+                >
+                  Mark Paid
+                </button>
+                <span *ngIf="record.fine === 0 || record.finePaid" class="ap-muted">-</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Popup Overlay -->
+  <div class="ui-popup-overlay" *ngIf="popupState.isVisible">
+    <div class="ui-popup-box">
+      <i class="bi ui-popup-icon" [ngClass]="{
+        'bi-check-circle-fill success': popupState.type === 'success',
+        'bi-exclamation-triangle-fill error': popupState.type === 'error',
+        'bi-question-circle-fill confirm': popupState.type === 'confirm'
+      }"></i>
+      <h3 class="ui-popup-title">{{ popupState.title }}</h3>
+      <p class="ui-popup-message">{{ popupState.message }}</p>
+      
+      <div class="ui-popup-actions">
+        <button class="ui-popup-btn secondary" (click)="closePopup()" *ngIf="popupState.isConfirm">Cancel</button>
+        <button class="ui-popup-btn primary" (click)="popupState.isConfirm ? popupState.onConfirm() : null; closePopup()">
+          {{ popupState.isConfirm ? 'Confirm' : 'OK' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="sb-sidebar-wrapper">
+  <div class="sb-sidebar-header">
+    <h5 class="sb-brand-text">Admin Panel</h5>
+  </div>
+  <ul class="sb-nav-list">
+    <li class="sb-nav-item" [class.sb-active]="isActive('/admin/dashboard')">
+      <a routerLink="/admin/dashboard" class="sb-nav-link">
+        <i class="bi bi-grid-1x2 me-3"></i> Dashboard
+      </a>
+    </li>
+    <div class="sb-nav-divider"></div>
+    <li class="sb-nav-item" [class.sb-active]="isActive('/admin/books')">
+      <a routerLink="/admin/books" class="sb-nav-link">
+        <i class="bi bi-journal-bookmark me-3"></i> Books
+      </a>
+    </li>
+    <div class="sb-nav-divider"></div>
+    <li class="sb-nav-item" [class.sb-active]="isActive('/admin/users')">
+      <a routerLink="/admin/users" class="sb-nav-link">
+        <i class="bi bi-people me-3"></i> Users
+      </a>
+    </li>
+    <div class="sb-nav-divider"></div>
+    <li class="sb-nav-item" [class.sb-active]="isActive('/admin/borrows')">
+      <a routerLink="/admin/borrows" class="sb-nav-link">
+        <i class="bi bi-clipboard-check me-3"></i> Borrows
+      </a>
+    </li>
+    <div class="sb-nav-divider"></div>
+    <li class="sb-nav-item" [class.sb-active]="isActive('/admin/categories')">
+      <a routerLink="/admin/categories" class="sb-nav-link">
+        <i class="bi bi-tags me-3"></i> Categories
+      </a>
+    </li>
+  </ul>
+</div>

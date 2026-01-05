@@ -1,0 +1,145 @@
+/* =========================
+   NAVBAR BASE
+========================= */
+.navbar {
+  padding: 0 1.5rem;
+  background: linear-gradient(135deg, var(--dark-blue), var(--slate));
+  border: none;
+}
+
+.navbar .container,
+.navbar .container-fluid {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-brand {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* =========================
+   NAV LIST
+========================= */
+.navbar-nav {
+  display: flex;
+  align-items: center;
+}
+
+/* =========================
+   NAV LINKS (SINGLE UNDERLINE)
+========================= */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;       /* 👈 increased size */
+  font-weight: 600;      /* 👈 stronger weight */
+  letter-spacing: 0.3px;
+
+  color: rgba(255, 255, 255, 0.9) !important;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  transition: all 0.25s ease;
+}
+
+/* hover text */
+.nav-link:hover {
+  color: #ffffff !important;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+/* underline */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 4px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--accent-color);
+  width: 0;
+  transition: width 0.3s ease;
+  margin: 0 auto;
+}
+
+/* hover + active */
+.nav-link:hover::after,
+.nav-link.router-link-active::after {
+  width: calc(100% - 20px);
+}
+
+/* =========================
+   LOGOUT BUTTON (TEXT ONLY)
+========================= */
+.btn-outline-light {
+  background: transparent !important;
+  border: none !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;       /* 👈 match nav-links */
+  font-weight: 600;
+  letter-spacing: 0.3px;
+
+  position: relative;
+  box-shadow: none !important;
+}
+
+.btn-outline-light:hover {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+
+.btn-outline-light::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: #ff4757; /* soft red for logout */
+  width: 0;
+  transition: width 0.3s ease;
+  margin: 0 auto;
+}
+
+.btn-outline-light:hover::after {
+  width: calc(100% - 20px);
+}
+
+/* =========================
+   BRANDING ENHANCEMENTS
+========================= */
+.nb-brand-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none !important;
+  padding: 0.5rem 0;
+}
+
+.nb-brand-icon {
+  font-size: 1.9rem;
+  color: #1abc9c;
+  background: linear-gradient(135deg, #1abc9c, #16a085);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 12px rgba(26, 188, 156, 0.5));
+}
+
+.nb-brand-text {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}

@@ -1,0 +1,27 @@
+<div class="sb-sidebar-wrapper">
+  <div class="sb-sidebar-header">
+    <div class="sb-user-context">
+      <span class="sb-welcome-text">Member</span>
+      <h5 class="sb-brand-text">{{ user?.name || 'Loading...' }}</h5>
+    </div>
+  </div>
+  <ul class="sb-nav-list">
+    <li class="sb-nav-item" [class.sb-active]="isActive('/user/books')">
+      <a routerLink="/user/books" class="sb-nav-link">
+        <i class="bi bi-search-heart me-3"></i> Browse Books
+      </a>
+    </li>
+    <div class="sb-nav-divider"></div>
+    <li class="sb-nav-item" [class.sb-active]="isActive('/user/my-borrows')">
+      <a routerLink="/user/my-borrows" class="sb-nav-link">
+        <i class="bi bi-clock-history me-3"></i> My Borrows
+      </a>
+    </li>
+    <div class="sb-nav-divider"></div>
+    <li class="sb-nav-item" [class.sb-active]="isActive('/user/profile')">
+      <a routerLink="/user/profile" class="sb-nav-link">
+        <i class="bi bi-person-circle me-3"></i> Profile
+      </a>
+    </li>
+  </ul>
+</div>

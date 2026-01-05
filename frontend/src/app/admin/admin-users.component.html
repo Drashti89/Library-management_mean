@@ -1,0 +1,95 @@
+<div class="container-fluid ap-v-spacing">
+  <!-- Header Section -->
+  <div class="ap-header-container mb-5">
+    <div class="d-flex align-items-center mb-2">
+      <i class="bi bi-people-fill ap-header-icon me-3"></i>
+      <h1 class="ap-title mb-0">Manage Users</h1>
+    </div>
+    <p class="ap-subtitle">View and manage library member accounts, roles, and membership status.</p>
+    <div class="ap-divider"></div>
+  </div>
+
+  <div *ngIf="loading" class="text-center ap-loading-box">
+    <div class="spinner-border text-primary"></div>
+  </div>
+
+  <div *ngIf="!loading">
+    <!-- Section Header -->
+    <div class="ap-section-header mb-4">
+      <span class="ap-section-label">Membership Records</span>
+    </div>
+
+    <!-- Table Wrapper -->
+    <div class="ap-content-wrapper p-4">
+      <div *ngIf="users.length === 0" class="alert alert-info">
+        No users found.
+      </div>
+
+      <div *ngIf="users.length > 0" class="table-responsive">
+        <table class="table table-striped ap-table-refinement">
+          <thead>
+            <tr>
+              <th>Member ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Role</th>
+              <th>Total Books Issued</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of users">
+              <td class="ap-mono-cell">{{ user.memberId }}</td>
+              <td class="ap-primary-cell">{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.phone }}</td>
+              <td>
+                <span class="badge" [ngClass]="user.role === 'admin' ? 'badge-danger' : 'badge-primary'">
+                  {{ user.role }}
+                </span>
+              </td>
+              <td>{{ user.totalBooksIssued }}</td>
+              <td>
+                <span class="badge" [ngClass]="user.isActive ? 'badge-success' : 'badge-secondary'">
+                  {{ user.isActive ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+              <td>
+                <button
+                  *ngIf="user.isActive && user.role !== 'admin'"
+                  class="btn btn-sm btn-danger ap-action-btn"
+                  (click)="deactivateUser(user._id)"
+                >
+                  Deactivate
+                </button>
+                <span *ngIf="!user.isActive || user.role === 'admin'" class="ap-muted">-</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Popup Overlay -->
+  <div class="ui-popup-overlay" *ngIf="popupState.isVisible">
+    <div class="ui-popup-box">
+      <i class="bi ui-popup-icon" [ngClass]="{
+        'bi-check-circle-fill success': popupState.type === 'success',
+        'bi-exclamation-triangle-fill error': popupState.type === 'error',
+        'bi-question-circle-fill confirm': popupState.type === 'confirm'
+      }"></i>
+      <h3 class="ui-popup-title">{{ popupState.title }}</h3>
+      <p class="ui-popup-message">{{ popupState.message }}</p>
+      
+      <div class="ui-popup-actions">
+        <button class="ui-popup-btn secondary" (click)="closePopup()" *ngIf="popupState.isConfirm">Cancel</button>
+        <button class="ui-popup-btn primary" (click)="popupState.isConfirm ? popupState.onConfirm() : null; closePopup()">
+          {{ popupState.isConfirm ? (popupState.title.includes('Deactivate') ? 'Yes, Deactivate' : 'Yes, Delete') : 'OK' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,104 @@
+<div class="container up-v-spacing">
+  <div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+      <div class="card up-profile-card">
+        <div class="card-body p-4 p-md-5">
+          <div class="d-flex align-items-center mb-5">
+            <i class="bi bi-person-badge-fill ap-header-icon me-3"></i>
+            <h2 class="card-title mb-0">Member Profile</h2>
+          </div>
+
+          <div *ngIf="loading" class="text-center py-5">
+            <div class="spinner-border text-primary"></div>
+          </div>
+
+          <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" *ngIf="!loading">
+            <div class="row mb-4">
+              <div class="col-12">
+                <label class="up-field-label">Member ID</label>
+                <input type="text" class="form-control up-readonly-field" [value]="user?.memberId" disabled />
+                <small class="text-muted mt-1 d-block">This is your unique system identifier.</small>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="name" class="up-field-label">Full Name</label>
+              <input
+                type="text"
+                formControlName="name"
+                class="form-control"
+                [class.is-invalid]="submitted && f['name'].errors"
+                id="name"
+              />
+              <div class="invalid-feedback" *ngIf="submitted && f['name'].errors">
+                Name is required
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="email" class="up-field-label">Primary Email</label>
+              <input
+                type="email"
+                formControlName="email"
+                class="form-control"
+                id="email"
+                [disabled]="true"
+              />
+            </div>
+
+            <div class="row mb-4">
+              <div class="col-md-6 mb-4 mb-md-0">
+                <label for="phone" class="up-field-label">Phone</label>
+                <input
+                  type="tel"
+                  formControlName="phone"
+                  class="form-control"
+                  [class.is-invalid]="submitted && f['phone'].errors"
+                  id="phone"
+                />
+              </div>
+              <div class="col-md-6">
+                <label class="up-field-label">Books Issued</label>
+                <div class="up-readonly-field text-center">
+                  {{ user?.totalBooksIssued || 0 }}
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <label for="address" class="up-field-label">Address</label>
+              <textarea
+                formControlName="address"
+                class="form-control"
+                id="address"
+                rows="3"
+                placeholder="Enter your residence address..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 ap-action-btn py-3 d-flex justify-content-center">
+              Save Changes
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Popup Overlay -->
+  <div class="ui-popup-overlay" *ngIf="popupState.isVisible">
+    <div class="ui-popup-box">
+      <i class="bi ui-popup-icon" [ngClass]="{
+        'bi-check-circle-fill success': popupState.type === 'success',
+        'bi-exclamation-triangle-fill error': popupState.type === 'error',
+        'bi-question-circle-fill confirm': popupState.type === 'confirm'
+      }"></i>
+      <h3 class="ui-popup-title">{{ popupState.title }}</h3>
+      <p class="ui-popup-message">{{ popupState.message }}</p>
+      
+      <div class="ui-popup-actions">
+        <button class="ui-popup-btn primary" (click)="closePopup()">OK</button>
+      </div>
+    </div>
+  </div>
+</div>

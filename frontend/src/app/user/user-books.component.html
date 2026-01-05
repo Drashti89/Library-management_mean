@@ -1,0 +1,114 @@
+<div class="container-fluid pt-4">
+  <!-- Unified Contextual Header Area -->
+  <div class="row align-items-center g-4 mb-5 pb-4 border-bottom border-white border-opacity-10">
+    <div class="col-lg-3">
+      <span class="ap-muted text-uppercase fw-bold d-block mb-1" style="font-size: 0.65rem; letter-spacing: 2px;">Browse Library</span>
+      <h2 class="ap-primary-cell mb-0" style="font-size: 1.35rem;">Library Catalog</h2>
+    </div>
+    <div class="col-lg-9">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-7 col-xl-6">
+          <div class="input-group">
+            <span class="input-group-text bg-transparent border-0 text-muted ps-0">
+              <i class="bi bi-search"></i>
+            </span>
+            <input
+              type="text"
+              class="form-control ap-input"
+              placeholder="Search catalog for titles or authors..."
+              [(ngModel)]="searchQuery"
+              (keyup)="onSearch()"
+            />
+          </div>
+        </div>
+        <div class="col-md-5 col-xl-4">
+          <select class="form-select ap-select ps-3" [(ngModel)]="selectedCategory" (change)="onCategoryChange()">
+            <option value="">All Categories</option>
+            <option *ngFor="let cat of categories" [value]="cat._id">{{ cat.name }}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Books Grid -->
+  <div class="row g-4">
+    <div *ngIf="loading" class="col-12 text-center ap-loading-box">
+      <div class="spinner-border text-primary"></div>
+    </div>
+
+    <div *ngIf="!loading && books.length === 0" class="col-12 text-center py-5">
+      <i class="bi bi-search ap-muted mb-3 d-block" style="font-size: 2.5rem; opacity: 0.2;"></i>
+      <h5 class="text-white opacity-50 mb-2">No Results Found</h5>
+      <p class="ap-subtitle mx-auto" style="max-width: 400px;">
+        No books match your current filters. Try adjusting your search or category selection.
+      </p>
+    </div>
+
+    <div *ngFor="let book of books" class="col-sm-6 col-md-4 col-xl-3">
+      <div class="card h-100 ap-card">
+        <div class="card-body p-4 d-flex flex-column">
+          <div class="mb-3 d-flex justify-content-between align-items-start">
+            <h5 class="card-title ap-primary-cell mb-0">{{ book.title }}</h5>
+          </div>
+          <p class="card-text text-muted mb-2"><i class="bi bi-person me-2"></i>{{ book.author }}</p>
+          <div class="mb-4">
+            <span class="badge bg-secondary bg-opacity-10 text-info border border-info border-opacity-25 px-2 py-1">
+              {{ book.category?.name }}
+            </span>
+          </div>
+          
+          <div class="mt-auto pt-3 border-top border-white border-opacity-10">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <small class="text-muted">Available</small>
+              <span class="fw-bold" [class.text-success]="book.availableCopies > 0" [class.text-danger]="book.availableCopies === 0">
+                {{ book.availableCopies }} / {{ book.totalCopies }}
+              </span>
+            </div>
+            
+            <button
+              *ngIf="book.availableCopies > 0"
+              class="btn ap-action-btn w-100 justify-content-center"
+              (click)="openBorrowModal(book)"
+              data-bs-toggle="modal"
+              data-bs-target="#borrowModal"
+            >
+              <i class="bi bi-bookmark-plus me-2"></i>Borrow
+            </button>
+            <button *ngIf="book.availableCopies === 0" class="btn btn-secondary w-100 opacity-50" disabled>
+              <i class="bi bi-slash-circle me-2"></i>Not Available
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Borrow Modal Polish -->
+<div class="modal fade" id="borrowModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content ap-content-wrapper p-2">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="ap-title mb-0" style="font-size: 1.25rem;">Confirm Borrow</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body py-4">
+        <div class="p-3 rounded-3 mb-4" style="background: rgba(255,255,255,0.03);">
+          <small class="text-muted d-block mb-1">Book to Borrow</small>
+          <span class="ap-primary-cell d-block fs-5">{{ selectedBook?.title }}</span>
+        </div>
+        <div>
+          <label for="dueDate" class="form-label text-muted">Select Return Date</label>
+          <input type="date" class="form-control ap-input" id="dueDate" [(ngModel)]="dueDate" />
+        </div>
+      </div>
+      <div class="modal-footer border-0 pt-0 pb-4 justify-content-center">
+        <button type="button" class="btn ap-action-btn bg-opacity-10 border-white border-opacity-10 text-muted px-4 me-2" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn ap-action-btn btn-primary px-5" (click)="borrowBook()" data-bs-dismiss="modal">
+          Confirm Borrow
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

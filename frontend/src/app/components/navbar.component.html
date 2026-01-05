@@ -1,0 +1,62 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand nb-brand-wrapper" routerLink="/">
+      <i class="bi bi-book nb-brand-icon"></i>
+      <span class="nb-brand-text">Library Management</span>
+    </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item" *ngIf="isLoggedIn && isAdmin">
+          <a class="nav-link" routerLink="/admin/dashboard">Admin Dashboard</a>
+        </li>
+        <li class="nav-item" *ngIf="isLoggedIn && !isAdmin">
+          <a class="nav-link" routerLink="/user/books">Browse Books</a>
+        </li>
+        <li class="nav-item" *ngIf="isLoggedIn && !isAdmin">
+          <a class="nav-link" routerLink="/user/my-borrows">My Borrows</a>
+        </li>
+        <li class="nav-item" *ngIf="isLoggedIn">
+          <a class="nav-link" routerLink="/user/profile">Profile</a>
+        </li>
+        <li class="nav-item" *ngIf="!isLoggedIn">
+          <a class="nav-link" routerLink="/login">Login</a>
+        </li>
+        <li class="nav-item" *ngIf="!isLoggedIn">
+          <a class="nav-link" routerLink="/register">Register</a>
+        </li>
+        <li class="nav-item" *ngIf="isLoggedIn">
+          <button class="btn btn-outline-light" (click)="logout()">Logout</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Custom Popup Overlay for Logout -->
+<div class="ui-popup-overlay" *ngIf="popupState.isVisible">
+  <div class="ui-popup-box">
+    <i class="bi ui-popup-icon" [ngClass]="{
+      'bi-question-circle-fill confirm': popupState.type === 'confirm'
+    }"></i>
+    <h3 class="ui-popup-title">{{ popupState.title }}</h3>
+    <p class="ui-popup-message">{{ popupState.message }}</p>
+    
+    <div class="ui-popup-actions">
+      <button class="ui-popup-btn secondary" (click)="closePopup()">Cancel</button>
+      <button class="ui-popup-btn primary" (click)="popupState.onConfirm(); closePopup()">
+        Log Out
+      </button>
+    </div>
+  </div>
+</div>
