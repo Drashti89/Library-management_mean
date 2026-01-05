@@ -81,6 +81,10 @@ export class UserBooksComponent implements OnInit {
     this.dueDate = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
   }
 
+  openBookDetails(book: any): void {
+    this.selectedBook = book;
+  }
+
   borrowBook(): void {
     if (!this.selectedBook || !this.dueDate) {
       this.triggerPopup('error', 'Missing Information', 'Please select a valid due date before borrowing.');

@@ -2,8 +2,8 @@
 <div class="sb-layout-separator"></div>
 
 <div class="sb-app-container">
-  <app-admin-sidebar *ngIf="authService.isLoggedIn() && authService.isAdmin()"></app-admin-sidebar>
-  <app-user-sidebar *ngIf="authService.isLoggedIn() && !authService.isAdmin()"></app-user-sidebar>
+  <app-admin-sidebar *ngIf="showSidebar && authService.isLoggedIn() && authService.isAdmin()"></app-admin-sidebar>
+  <app-user-sidebar *ngIf="showSidebar && authService.isLoggedIn() && !authService.isAdmin()"></app-user-sidebar>
   
   <div class="main-content">
     <router-outlet></router-outlet>
