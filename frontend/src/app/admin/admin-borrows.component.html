@@ -47,7 +47,6 @@
               <th>Return Date</th>
               <th>Status</th>
               <th>Fine</th>
-              <th>Paid</th>
               <th class="text-end">Action</th>
             </tr>
           </thead>
@@ -65,11 +64,6 @@
                 </span>
               </td>
               <td class="ap-numeric-cell">{{ record.fine > 0 ? '₹' + record.fine : '-' }}</td>
-              <td>
-                <span class="badge" [ngClass]="record.finePaid ? 'badge-success' : 'badge-warning'">
-                  {{ record.finePaid ? 'Paid' : 'Pending' }}
-                </span>
-              </td>
               <td class="text-end">
                 <button
                   *ngIf="record.fine > 0 && !record.finePaid"
