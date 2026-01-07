@@ -1,0 +1,92 @@
+<!-- NETFLIX STYLE HERO SECTION (FINAL) -->
+<div class="hero-section-netflix">
+  <div class="hero-bg-image"></div>
+  <div class="hero-overlay-gradient"></div>
+
+  <div class="hero-content-wrapper">
+    <h1 class="hero-title-large">Unlimited books, knowledge, and more</h1>
+    <h2 class="hero-subtitle-large">Read anywhere. Borrow anytime.</h2>
+    <p class="hero-cta-text">Ready to read? Enter your email to create or restart your membership.</p>
+    
+    <div class="email-form-group">
+      <input type="email" class="hero-input" placeholder="Email address" />
+      <button class="btn-netflix-primary" (click)="navigateToRegister()">
+        Get Started <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PREMIUM BOOKS SECTION (Enhanced UI) -->
+<section id="explore-collection" class="explore-section-premium">
+  
+  <!-- Header with Accent -->
+  <div class="section-header-premium">
+    <h2 class="premium-title">Trending Now</h2>
+    <p class="premium-subtitle">Top curated picks for your reading list</p>
+  </div>
+
+  <!-- The Stream Wrapper (for relative positioning) -->
+  <div class="books-stream-wrapper">
+    <!-- The Stream: Single horizontal scrolling row -->
+    <div class="books-stream-container">
+      
+      <!-- Backend Books Loop -->
+      <ng-container *ngIf="books && books.length > 0">
+        <div *ngFor="let book of books" class="book-card-glass-premium" (click)="promptLogin()">
+          <div class="glass-cover-wrapper">
+            <img 
+               [src]="getBookImageUrl(book.coverImage) ? getBookImageUrl(book.coverImage) : 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop'" 
+               (error)="img.src='https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop'"
+               #img
+               alt=""
+               class="glass-cover-img"
+             />
+             <div class="glass-overlay">
+               <div class="glass-info">
+                 <h4>{{ book.title }}</h4>
+                 <p>{{ book.author }}</p>
+                 <button class="btn-glass-action">
+                   Borrow <i class="bi bi-bag-plus"></i>
+                 </button>
+               </div>
+             </div>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- Fallback Static Items (Deep and visually consistent) -->
+      <ng-container *ngIf="!books || books.length === 0">
+        <div class="book-card-glass-premium" *ngFor="let i of [1,2,3,4,5,6,7,8,9,10]" (click)="promptLogin()">
+          <div class="glass-cover-wrapper">
+            <!-- Randomize images slightly for demo feel -->
+            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=600&fit=crop" class="glass-cover-img" alt=""/>
+             <div class="glass-overlay">
+               <div class="glass-info">
+                 <h4>The Great Gatsby</h4>
+                 <p>F. Scott Fitzgerald</p>
+                 <button class="btn-glass-action">Borrow <i class="bi bi-bag-plus"></i></button>
+               </div>
+             </div>
+          </div>
+        </div>
+      </ng-container>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPACT THEMED FOOTER -->
+<footer class="footer-compact">
+  <div class="container-modern">
+    <div class="footer-content">
+      <div class="footer-brand">Library Management System</div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">Privacy</a>
+        <a href="#" class="footer-link">Terms</a>
+        <a href="#" class="footer-link">Help</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 All rights reserved.</p>
+    </div>
+  </div>
+</footer>

@@ -5,6 +5,19 @@
   padding: 0 1.5rem;
   background: linear-gradient(135deg, var(--dark-blue), var(--slate));
   border: none;
+  min-height: 60px; /* Minimal height */
+  transition: background 0.3s ease;
+}
+
+/* Transparent on Home Page (Overlay feel) */
+.navbar.home-navbar {
+  background: rgba(15, 23, 42, 0.4); /* Transparent/Semi-transparent */
+  backdrop-filter: blur(8px);        /* Soft Blur */
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+  position: absolute;
+  width: 100%;
+  z-index: 1000;
+  top: 0;
 }
 
 .navbar .container,
@@ -24,94 +37,71 @@
 .navbar-nav {
   display: flex;
   align-items: center;
+  gap: 1.5rem; /* Clean spacing */
 }
 
 /* =========================
-   NAV LINKS (SINGLE UNDERLINE)
+   NAV LINKS (PREMIUM HOVER)
 ========================= */
 .nav-link {
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 0.6rem 1.2rem;
-  font-size: 1rem;       /* 👈 increased size */
-  font-weight: 600;      /* 👈 stronger weight */
-  letter-spacing: 0.3px;
-
-  color: rgba(255, 255, 255, 0.9) !important;
-
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
+  padding: 0.5rem 0; /* Minimal padding */
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: rgba(255, 255, 255, 0.85) !important;
   text-decoration: none !important;
-  transition: all 0.25s ease;
+  transition: all 0.3s ease;
 }
 
-/* hover text */
+/* Premium Hover Glow */
 .nav-link:hover {
   color: #ffffff !important;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.6); /* Soft white glow */
 }
 
-/* underline */
+/* Underline Effect */
 .nav-link::after {
   content: "";
   position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 4px;
-  height: 3px;
-  border-radius: 2px;
-  background-color: var(--accent-color);
-  width: 0;
-  transition: width 0.3s ease;
-  margin: 0 auto;
+  left: 0;
+  right: 0;
+  bottom: 0px;
+  height: 2px;
+  background-color: var(--accent-color, #1abc9c);
+  transform: scaleX(0);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: right;
 }
 
-/* hover + active */
 .nav-link:hover::after,
 .nav-link.router-link-active::after {
-  width: calc(100% - 20px);
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 /* =========================
-   LOGOUT BUTTON (TEXT ONLY)
+   LOGOUT BUTTON
 ========================= */
 .btn-outline-light {
   background: transparent !important;
-  border: none !important;
+  border: 1px solid rgba(255,255,255,0.2) !important;
   color: rgba(255, 255, 255, 0.9) !important;
-
-  padding: 0.6rem 1.2rem;
-  font-size: 1rem;       /* 👈 match nav-links */
-  font-weight: 600;
-  letter-spacing: 0.3px;
-
-  position: relative;
+  padding: 0.4rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 4px;
+  transition: all 0.3s ease;
   box-shadow: none !important;
 }
 
 .btn-outline-light:hover {
+  background: rgba(255,255,255,0.1) !important;
+  border-color: rgba(255,255,255,0.5) !important;
   color: #ffffff !important;
-  background: transparent !important;
-}
-
-.btn-outline-light::after {
-  content: "";
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 4px;
-  height: 2px;
-  border-radius: 2px;
-  background-color: #ff4757; /* soft red for logout */
-  width: 0;
-  transition: width 0.3s ease;
-  margin: 0 auto;
-}
-
-.btn-outline-light:hover::after {
-  width: calc(100% - 20px);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
 }
 
 /* =========================
@@ -120,26 +110,25 @@
 .nb-brand-wrapper {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   text-decoration: none !important;
   padding: 0.5rem 0;
 }
 
 .nb-brand-icon {
-  font-size: 1.9rem;
-  color: #1abc9c;
+  font-size: 1.6rem;
+  color: #1abc9c; /* Fallback */
   background: linear-gradient(135deg, #1abc9c, #16a085);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 12px rgba(26, 188, 156, 0.5));
+  filter: drop-shadow(0 0 8px rgba(26, 188, 156, 0.3));
 }
 
 .nb-brand-text {
-  font-size: 1.35rem;
-  font-weight: 800;
-  letter-spacing: 0.8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
   color: #ffffff;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   font-family: 'Inter', 'Segoe UI', sans-serif;
 }

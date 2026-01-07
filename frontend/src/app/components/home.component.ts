@@ -8,6 +8,8 @@ import { BookService } from '../services';
   styleUrls: ['./home.component.css']
 })
 export class HomeComponent implements OnInit {
+  books: any[] = [];
+
   featuredBooks: any[] = [];
   loading = false;
   baseUrl = 'http://localhost:5000';
@@ -62,17 +64,17 @@ export class HomeComponent implements OnInit {
     this.loadFeaturedBooks();
   }
 
+
+
   loadFeaturedBooks(): void {
-    this.loading = true;
-    this.bookService.getAllBooks('', '').subscribe({
-      next: (response: any) => {
-        // Show only first 8 books as featured
-        this.featuredBooks = response.slice(0, 8);
-        this.loading = false;
+    this.bookService.getAllBooks().subscribe({
+      next: (data) => {
+        console.log('Books loaded:', data);
+        this.books = data || [];
       },
-      error: (err: any) => {
+      error: (err) => {
         console.error('Error loading books:', err);
-        this.loading = false;
+        this.books = [];
       }
     });
   }

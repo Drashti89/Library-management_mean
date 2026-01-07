@@ -13,6 +13,7 @@ import { RegisterComponent } from './components/register.component';
 import { NavbarComponent } from './components/navbar.component';
 import { AdminSidebarComponent } from './components/admin-sidebar.component';
 import { UserSidebarComponent } from './components/user-sidebar.component';
+import { HomeComponent } from './components/home.component';
 
 // User Components
 import { UserBooksComponent } from './user/user-books.component';
@@ -45,6 +46,7 @@ import { AuthService, BookService, BorrowService, CategoryService } from './serv
     AdminCategoriesComponent,
     AdminSidebarComponent,
     UserSidebarComponent,
+    HomeComponent,
   ],
   imports: [
     BrowserModule,

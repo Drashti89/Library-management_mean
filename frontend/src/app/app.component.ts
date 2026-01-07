@@ -11,6 +11,7 @@ import { AuthService } from './services/auth.service';
 export class AppComponent {
   title = 'Library Management System';
   showSidebar: boolean = true;
+  isHomePage: boolean = false;
 
   constructor(public authService: AuthService, private router: Router) {
     // Hide sidebar on Login and Register routes
@@ -19,6 +20,7 @@ export class AppComponent {
     ).subscribe((event: any) => {
       const url = event.urlAfterRedirects || event.url;
       this.showSidebar = !(url.includes('/login') || url.includes('/register'));
+      this.isHomePage = (url === '/' || url.includes('/home'));
     });
   }
 }

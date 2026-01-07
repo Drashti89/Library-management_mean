@@ -4,6 +4,15 @@
   overflow: hidden;
 }
 
+/* Home Page Layout Adjustments */
+.sb-app-container.home-layout {
+  height: 100vh; /* Full height since navbar overlays */
+}
+
+.sb-app-container.home-layout .main-content {
+  padding: 0; /* No padding for hero section */
+}
+
 .main-content {
   flex-grow: 1;
   overflow-y: auto;

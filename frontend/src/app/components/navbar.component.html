@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<nav class="navbar navbar-expand-lg navbar-dark" [ngClass]="{'home-navbar': isHomePage, 'bg-dark': !isHomePage}">
   <div class="container-fluid">
     <a class="navbar-brand nb-brand-wrapper" routerLink="/">
       <i class="bi bi-book nb-brand-icon"></i>

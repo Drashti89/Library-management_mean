@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../services';
-import { Router } from '@angular/router';
+import { Router, NavigationEnd } from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
@@ -37,6 +37,22 @@ export class NavbarComponent implements OnInit {
       this.isLoggedIn = !!user;
       this.isAdmin = user?.role === 'admin';
     });
+
+    // Check on init
+    this.checkIfHome(this.router.url);
+
+    // Listen to route changes
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationEnd) {
+        this.checkIfHome(event.url);
+      }
+    });
+  }
+
+  isHomePage = false;
+
+  checkIfHome(url: string) {
+    this.isHomePage = (url === '/' || url.includes('/home'));
   }
 
   logout(): void {

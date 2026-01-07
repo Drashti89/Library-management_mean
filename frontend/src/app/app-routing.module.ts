@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { HomeComponent } from './components/home.component';
 import { LoginComponent } from './components/login.component';
 import { RegisterComponent } from './components/register.component';
 import { UserBooksComponent } from './user/user-books.component';
@@ -13,7 +14,8 @@ import { AdminCategoriesComponent } from './admin/admin-categories.component';
 import { AuthGuard, AdminGuard } from './guards/auth.guard';
 
 const routes: Routes = [
-  { path: '', redirectTo: '/login', pathMatch: 'full' },
+  { path: '', redirectTo: '/home', pathMatch: 'full' },
+  { path: 'home', component: HomeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
 
@@ -30,7 +32,7 @@ const routes: Routes = [
   { path: 'admin/categories', component: AdminCategoriesComponent, canActivate: [AdminGuard] },
 
   // Wildcard route
-  { path: '**', redirectTo: '/login' },
+  { path: '**', redirectTo: '/home' },
 ];
 
 @NgModule({
