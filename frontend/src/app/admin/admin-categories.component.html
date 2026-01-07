@@ -60,12 +60,30 @@
       <span class="ap-section-label">Category Records</span>
     </div>
 
+    <!-- Search Input -->
+    <div class="ap-search-container">
+      <div class="input-group">
+        <span class="input-group-text ap-input-group-text">
+          <i class="bi bi-search ap-search-icon"></i>
+        </span>
+        <input
+          type="text"
+          class="form-control ap-search-input"
+          placeholder="Search categories by name or description..."
+          [(ngModel)]="searchQuery"
+        />
+        <button *ngIf="searchQuery" class="btn btn-outline-secondary ap-search-clear" (click)="searchQuery = ''">
+          Clear
+        </button>
+      </div>
+    </div>
+
     <div class="ap-content-wrapper p-4">
-      <div *ngIf="categories.length === 0" class="alert alert-info">
-        No categories found.
+      <div *ngIf="filteredCategories.length === 0" class="alert alert-info">
+        {{ searchQuery ? 'No categories found matching your search.' : 'No categories found.' }}
       </div>
 
-      <div *ngIf="categories.length > 0" class="table-responsive">
+      <div *ngIf="filteredCategories.length > 0" class="table-responsive">
         <table class="table table-striped ap-table-refinement">
           <thead>
             <tr>
@@ -75,7 +93,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let category of categories">
+            <tr *ngFor="let category of filteredCategories">
               <td class="ap-primary-cell">{{ category.name }}</td>
               <td class="ap-description-cell">{{ category.description }}</td>
               <td class="text-end">

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CategoryService } from '../services';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-admin-categories',
@@ -13,6 +14,18 @@ export class AdminCategoriesComponent implements OnInit {
   loading = false;
   showForm = false;
   editingId: string | null = null;
+  searchQuery = '';
+
+  get filteredCategories() {
+    if (!this.searchQuery.trim()) {
+      return this.categories;
+    }
+    const query = this.searchQuery.toLowerCase().trim();
+    return this.categories.filter(category =>
+      category.name?.toLowerCase().includes(query) ||
+      category.description?.toLowerCase().includes(query)
+    );
+  }
 
   popupState = {
     isVisible: false,

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { BookService, CategoryService } from '../services';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-admin-books',
@@ -17,6 +18,23 @@ export class AdminBooksComponent implements OnInit {
   imagePreview: string | null = null;
   baseUrl = 'http://localhost:5000';
   selectedFile: File | null = null;
+
+  searchQuery = '';
+
+  get filteredBooks() {
+    if (!this.searchQuery.trim()) {
+      return this.books;
+    }
+    const query = this.searchQuery.toLowerCase().trim();
+    return this.books.filter(book =>
+      book.title?.toLowerCase().includes(query) ||
+      book.author?.toLowerCase().includes(query) ||
+      book.isbn?.toLowerCase().includes(query) ||
+      book.category?.name?.toLowerCase().includes(query) ||
+      book.publisher?.toLowerCase().includes(query) ||
+      book.location?.toLowerCase().includes(query)
+    );
+  }
 
   getBookImageUrl(coverImage: string | null | undefined): string | null {
     if (!coverImage) return null;

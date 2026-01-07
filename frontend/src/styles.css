@@ -454,6 +454,73 @@ a:hover {
   letter-spacing: 0.5px;
 }
 
+/* Force consistent white color and no wrap for fine/paid in admin borrows table */
+.ap-numeric-cell { white-space: nowrap !important; min-width: 84px; }
+.ap-fine-amount,
+.ap-paid-label {
+  color: #ffffff !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  text-wrap: nowrap !important;
+  line-height: 1.2 !important;
+}
+/* Override striped/hover row styles */
+.ap-table-refinement tr:hover .ap-fine-amount,
+.ap-table-refinement tr:hover .ap-paid-label,
+.ap-table-refinement tr:nth-child(even) .ap-fine-amount,
+.ap-table-refinement tr:nth-child(even) .ap-paid-label,
+.ap-table-refinement tr:nth-child(odd) .ap-fine-amount,
+.ap-table-refinement tr:nth-child(odd) .ap-paid-label,
+.table tr:hover .ap-fine-amount,
+.table tr:hover .ap-paid-label,
+.table tr:nth-child(even) .ap-fine-amount,
+.table tr:nth-child(even) .ap-paid-label,
+.table tr:nth-child(odd) .ap-fine-amount,
+.table tr:nth-child(odd) .ap-paid-label {
+  color: #ffffff !important;
+}
+/* Ensure inside table cells/themes */
+.ap-table-refinement td .ap-fine-amount,
+.ap-table-refinement td .ap-paid-label,
+.ap-table-refinement th .ap-fine-amount,
+.ap-table-refinement th .ap-paid-label {
+  color: #ffffff !important;
+}
+.ap-no-fine { color: rgba(255,255,255,0.7) !important; white-space: nowrap !important; }
+
+/* Hard override: fix wrapping and color inside numeric cell against table td rules */
+.ap-table-refinement td.ap-numeric-cell {
+  white-space: nowrap !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  hyphens: none !important;
+  min-width: 96px !important; /* increase if still wrapping */
+}
+
+.ap-table-refinement td.ap-numeric-cell .ap-fine-amount,
+.ap-table-refinement td.ap-numeric-cell .ap-paid-label {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  white-space: nowrap !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  hyphens: none !important;
+}
+
+/* Reinforce under hover/striped states for the numeric cell */
+.ap-table-refinement tbody tr:hover td.ap-numeric-cell .ap-fine-amount,
+.ap-table-refinement tbody tr:hover td.ap-numeric-cell .ap-paid-label,
+.ap-table-refinement tbody tr:nth-child(even) td.ap-numeric-cell .ap-fine-amount,
+.ap-table-refinement tbody tr:nth-child(even) td.ap-numeric-cell .ap-paid-label,
+.ap-table-refinement tbody tr:nth-child(odd) td.ap-numeric-cell .ap-fine-amount,
+.ap-table-refinement tbody tr:nth-child(odd) td.ap-numeric-cell .ap-paid-label {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
 .ap-muted {
   color: rgba(255, 255, 255, 0.3) !important;
 }

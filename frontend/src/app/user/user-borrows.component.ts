@@ -11,6 +11,7 @@ export class UserBorrowsComponent implements OnInit, OnDestroy {
   borrowRecords: any[] = [];
   loading = false;
   private refreshSub?: Subscription;
+  searchQuery = '';
   // Configure per-day fine amount here or fetch from backend/config
   readonly perDayFine = 10; // currency units per day
 
@@ -56,20 +57,26 @@ export class UserBorrowsComponent implements OnInit, OnDestroy {
     });
   }
 
-  returnBook(borrowRecordId: string): void {
+  returnBook(record: any): void {
+    const hasFine = this.computeFine(record) > 0;
+    const message = hasFine
+      ? 'This book is overdue and a fine applies. Do you want to proceed with the return?'
+      : 'Are you sure you want to return this book to the library?';
+
     this.triggerPopup(
       'confirm',
       'Return Book',
-      'Are you sure you want to return this book to the library?',
+      message,
       true,
       () => {
-        this.borrowService.returnBook(borrowRecordId).subscribe({
-          next: (response: any) => {
+        this.borrowService.returnBook(record._id).subscribe({
+          next: () => {
             this.triggerPopup('success', 'Return Successful', 'Thank you! The book has been marked as returned.');
+            // Reload from backend; backend should set returnDate = today and freeze fine
             this.loadBorrowRecords();
           },
           error: (err: any) => {
-            this.triggerPopup('error', 'Action Failed', err.error.message || 'There was an error returning the book.');
+            this.triggerPopup('error', 'Action Failed', err.error?.message || 'There was an error returning the book.');
           }
         });
       }
@@ -123,6 +130,16 @@ export class UserBorrowsComponent implements OnInit, OnDestroy {
       // Optionally update status to overdue if not returned and past due
       status: !r.returnDate && this.startOfDay(new Date()) > this.startOfDay(r.dueDate) ? 'overdue' : r.status
     }));
+  }
+
+  get filteredBorrowRecords(): any[] {
+    if (!this.searchQuery.trim()) return this.borrowRecords;
+    const query = this.searchQuery.toLowerCase();
+    return this.borrowRecords.filter(r =>
+      r.book?.title?.toLowerCase().includes(query) ||
+      r.book?.author?.toLowerCase().includes(query) ||
+      r.status?.toLowerCase().includes(query)
+    );
   }
 
   ngOnDestroy(): void {

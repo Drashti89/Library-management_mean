@@ -9,6 +9,19 @@
     <div class="ap-divider"></div>
   </div>
 
+  <!-- Search Bar -->
+  <div class="ap-search-container">
+    <div class="input-group">
+      <span class="input-group-text ap-input-group-text">
+        <i class="bi bi-search ap-search-icon"></i>
+      </span>
+      <input type="text" class="form-control ap-search-input" placeholder="Search by book title, author, or status..." [(ngModel)]="searchQuery">
+      <button *ngIf="searchQuery" class="btn btn-outline-secondary ap-search-clear" (click)="searchQuery = ''">
+        Clear
+      </button>
+    </div>
+  </div>
+
   <div *ngIf="loading" class="text-center ap-loading-box">
     <div class="spinner-border text-primary"></div>
   </div>
@@ -34,7 +47,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let record of borrowRecords">
+            <tr *ngFor="let record of filteredBorrowRecords">
               <td class="ap-primary-cell">{{ record.book?.title }}</td>
               <td class="ap-author-cell">{{ record.book?.author }}</td>
               <td class="ap-date-cell">
@@ -55,18 +68,19 @@
                 </span>
               </td>
               <td class="ap-numeric-cell">
-                <span *ngIf="record.fine > 0" class="ap-fine-amount">₹{{ record.fine }}</span>
-                <span *ngIf="!record.fine || record.fine <= 0" class="ap-no-fine">No fine</span>
+                <span *ngIf="record.finePaid" class="ap-paid-label">Paid</span>
+                <span *ngIf="!record.finePaid && record.fine > 0" class="ap-fine-amount">₹{{ record.fine }}</span>
+                <span *ngIf="!record.finePaid && (!record.fine || record.fine <= 0)" class="ap-no-fine">No fine</span>
               </td>
               <td class="text-end">
                 <button
-                  *ngIf="record.status === 'borrowed'"
+                  *ngIf="!record.returnDate"
                   class="btn btn-sm btn-warning ap-action-btn"
-                  (click)="returnBook(record._id)"
+                  (click)="returnBook(record)"
                 >
                   Return Book
                 </button>
-                <span *ngIf="record.status !== 'borrowed'" class="ap-muted">-</span>
+                <span *ngIf="record.returnDate" class="ap-muted">-</span>
               </td>
             </tr>
           </tbody>

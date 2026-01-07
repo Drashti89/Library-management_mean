@@ -146,13 +146,31 @@
       <span class="ap-section-label">Book Inventory</span>
     </div>
 
+    <!-- Search Input -->
+    <div class="ap-search-container">
+      <div class="input-group">
+        <span class="input-group-text ap-input-group-text">
+          <i class="bi bi-search ap-search-icon"></i>
+        </span>
+        <input
+          type="text"
+          class="form-control ap-search-input"
+          placeholder="Search books by title, author, ISBN, category, publisher, or location..."
+          [(ngModel)]="searchQuery"
+        />
+        <button *ngIf="searchQuery" class="btn btn-outline-secondary ap-search-clear" (click)="searchQuery = ''">
+          Clear
+        </button>
+      </div>
+    </div>
+
     <!-- Table Wrapper -->
     <div class="ap-content-wrapper p-4">
-      <div *ngIf="books.length === 0" class="alert alert-info">
-        No books found.
+      <div *ngIf="filteredBooks.length === 0" class="alert alert-info">
+        {{ searchQuery ? 'No books found matching your search.' : 'No books found.' }}
       </div>
 
-      <div *ngIf="books.length > 0" class="table-responsive">
+      <div *ngIf="filteredBooks.length > 0" class="table-responsive">
         <table class="table table-striped ap-table-refinement">
           <thead>
             <tr>
@@ -166,7 +184,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let book of books">
+            <tr *ngFor="let book of filteredBooks">
               <td class="ap-primary-cell">{{ book.title }}</td>
               <td>{{ book.author }}</td>
               <td class="ap-category-cell">{{ book.category?.name }}</td>

@@ -19,13 +19,31 @@
       <span class="ap-section-label">Membership Records</span>
     </div>
 
+    <!-- Search Input -->
+    <div class="ap-search-container">
+      <div class="input-group">
+        <span class="input-group-text ap-input-group-text">
+          <i class="bi bi-search ap-search-icon"></i>
+        </span>
+        <input
+          type="text"
+          class="form-control ap-search-input"
+          placeholder="Search users by member ID, name, email, phone, or role..."
+          [(ngModel)]="searchQuery"
+        />
+        <button *ngIf="searchQuery" class="btn btn-outline-secondary ap-search-clear" (click)="searchQuery = ''">
+          Clear
+        </button>
+      </div>
+    </div>
+
     <!-- Table Wrapper -->
     <div class="ap-content-wrapper p-4">
-      <div *ngIf="users.length === 0" class="alert alert-info">
-        No users found.
+      <div *ngIf="filteredUsers.length === 0" class="alert alert-info">
+        {{ searchQuery ? 'No users found matching your search.' : 'No users found.' }}
       </div>
 
-      <div *ngIf="users.length > 0" class="table-responsive">
+      <div *ngIf="filteredUsers.length > 0" class="table-responsive">
         <table class="table table-striped ap-table-refinement">
           <thead>
             <tr>
@@ -40,7 +58,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let user of users">
+            <tr *ngFor="let user of filteredUsers">
               <td class="ap-mono-cell">{{ user.memberId }}</td>
               <td class="ap-primary-cell">{{ user.name }}</td>
               <td>{{ user.email }}</td>

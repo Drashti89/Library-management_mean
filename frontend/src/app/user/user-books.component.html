@@ -8,17 +8,22 @@
     <div class="col-lg-9">
       <div class="row g-3 align-items-center">
         <div class="col-md-7 col-xl-6">
-          <div class="input-group">
-            <span class="input-group-text bg-transparent border-0 text-muted ps-0">
-              <i class="bi bi-search"></i>
-            </span>
-            <input
-              type="text"
-              class="form-control ap-input"
-              placeholder="Search catalog for titles or authors..."
-              [(ngModel)]="searchQuery"
-              (keyup)="onSearch()"
-            />
+          <div class="ap-search-container">
+            <div class="input-group">
+              <span class="input-group-text ap-input-group-text">
+                <i class="bi bi-search ap-search-icon"></i>
+              </span>
+              <input
+                type="text"
+                class="form-control ap-search-input"
+                placeholder="Search catalog for titles or authors..."
+                [(ngModel)]="searchQuery"
+                (keyup)="onSearch()"
+              />
+              <button *ngIf="searchQuery" class="btn btn-outline-secondary ap-search-clear" (click)="searchQuery = ''">
+                Clear
+              </button>
+            </div>
           </div>
         </div>
         <div class="col-md-5 col-xl-4">

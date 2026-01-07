@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../services';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-admin-users',
@@ -9,6 +10,21 @@ import { AuthService } from '../services';
 export class AdminUsersComponent implements OnInit {
   users: any[] = [];
   loading = false;
+  searchQuery = '';
+
+  get filteredUsers() {
+    if (!this.searchQuery.trim()) {
+      return this.users;
+    }
+    const query = this.searchQuery.toLowerCase().trim();
+    return this.users.filter(user =>
+      user.memberId?.toLowerCase().includes(query) ||
+      user.name?.toLowerCase().includes(query) ||
+      user.email?.toLowerCase().includes(query) ||
+      user.phone?.toLowerCase().includes(query) ||
+      user.role?.toLowerCase().includes(query)
+    );
+  }
 
   popupState = {
     isVisible: false,

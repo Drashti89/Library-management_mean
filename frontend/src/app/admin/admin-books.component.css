@@ -4,6 +4,96 @@
   color: #e5e7eb;
 }
 
+/* =========================
+   SEARCH BAR STYLES
+   ========================= */
+.ap-search-container {
+  margin-bottom: 1.25rem;
+}
+
+.ap-search-input {
+  height: 36px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #f1f5f9;
+  font-size: 0.875rem;
+  padding-left: 12px;
+  padding-right: 12px;
+  transition: all 0.2s ease;
+}
+
+.ap-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.ap-search-input:focus {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(26, 188, 156, 0.9) !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+  color: #fff;
+  outline: none;
+}
+
+.ap-search-icon {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+
+
+.ap-search-clear {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  transition: all 0.2s ease;
+}
+
+.ap-search-clear:hover {
+  background: rgba(26, 188, 156, 0.15);
+  color: #1abc9c;
+  border-color: #1abc9c;
+}
+
+.ap-input-group-text {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  background-color: rgba(255, 255, 255, 0.05);
+  padding-left: 12px;
+  padding-right: 8px;
+  transition: all 0.2s ease;
+}
+
+.ap-input-group-text:hover {
+  background-color: rgba(26, 188, 156, 0.1);
+  border-color: #1abc9c;
+}
+
+.ap-input-group .form-control {
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+}
+
+.ap-input-group .btn-outline-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+.ap-input-group .btn-outline-secondary:hover {
+  background-color: rgba(26, 188, 156, 0.15);
+  color: #1abc9c;
+  border-color: #1abc9c;
+}
+
 /* ===== PAGE HEADER ===== */
 .container-fluid h2 {
   font-weight: 600;
@@ -12,24 +102,22 @@
 
 /* ===== ADD NEW BOOK BUTTON ===== */
 .btn-success {
-  padding: 0.55rem 1.2rem;
+  padding: 0.5rem 1rem;
   font-weight: 500;
   border-radius: 8px;
 }
 
 /* ===== CANCEL BUTTON ===== */
-
-/* Cancel = secondary action */
 .btn-cancel {
   background: transparent;
   color: #f87171;
-  padding: 0.35rem 1.1rem;
+  padding: 0.35rem 1rem;
   border-radius: 8px;
   font-weight: 500;
 }
 
 .btn-cancel:hover {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.08);
   color: #e5e7eb;
 }
 
@@ -49,7 +137,7 @@
 /* ===== FORM CONTROLS ===== */
 .form-label {
   color: #d1d5db;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .form-control,
@@ -81,7 +169,7 @@ textarea:focus {
 
 /* ===== SUBMIT BUTTON ===== */
 .btn-primary {
-  padding: 0.5rem 1.4rem;
+  padding: 0.5rem 1.2rem;
   font-weight: 500;
   border-radius: 8px;
 }
@@ -93,8 +181,8 @@ textarea:focus {
 
 /* ===== ALERT ===== */
 .alert-info {
-  background-color: rgba(56, 189, 248, 0.15);
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  background-color: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
   color: #e0f2fe;
   border-radius: 10px;
 }
@@ -108,6 +196,8 @@ textarea:focus {
 .table {
   margin-bottom: 0;
   color: #e5e7eb;
+  border-collapse: separate;
+  border-spacing: 0 8px;
 }
 
 .table thead {
@@ -118,29 +208,37 @@ textarea:focus {
   font-weight: 600;
   color: #f3f4f6;
   border-bottom: none;
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .table td {
   vertical-align: middle;
   color: #d1d5db;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
 }
+
+.table tbody tr {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+}
+
+/* Hover effect removed for cleaner, calmer UI */
 
 .table-striped > tbody > tr:nth-of-type(odd) {
   background-color: rgba(255, 255, 255, 0.03);
 }
 
-.table-striped > tbody > tr:hover {
-  background-color: rgba(255, 255, 255, 0.07);
-}
-
 /* ===== ACTION BUTTONS ===== */
-/* ===== ACTION BUTTONS (PROFESSIONAL) ===== */
 .btn-warning {
-  background-color: #2863e2;   /* professional blue */
+  background-color: #2863e2;
   border: none;
   color: #ffffff;
   font-weight: 500;
-  padding: 0.35rem 0.9rem;
+  padding: 0.35rem 0.85rem;
   border-radius: 6px;
   transition: all 0.2s ease;
 }
@@ -149,13 +247,12 @@ textarea:focus {
   background-color: #1d4ed8;
 }
 
-/* DELETE BUTTON */
 .btn-danger {
-  background-color: #dc2626;   /* controlled danger red */
+  background-color: #dc2626;
   border: none;
   color: #ffffff;
   font-weight: 500;
-  padding: 0.35rem 0.9rem;
+  padding: 0.35rem 0.85rem;
   border-radius: 6px;
   transition: all 0.2s ease;
 }
@@ -169,33 +266,9 @@ td .btn {
   min-width: 70px;
 }
 
-/* ===== TABLE POLISH ===== */
-.table th {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.table td {
-  font-size: 0.9rem;
-  padding: 0.65rem 0.75rem; /* less bulky */
-}
-
-/* ===== ROW SEPARATION ===== */
-.table tbody tr {
-  border-bottom: 1px solid rgba(255,255,255,0.12);
-}
-
 /* ===== ACTION COLUMN FIX ===== */
 .table td:last-child {
   white-space: nowrap;
-}
-
-/* ===== BUTTON MICRO-POLISH ===== */
-.table .btn {
-  font-size: 0.78rem;
-  padding: 0.35rem 0.85rem;
 }
 
 /* ===== CATEGORY AS BADGE ===== */
@@ -221,38 +294,29 @@ td .btn {
   background-color: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: #f9fafb;
-  height: 38px;              /* 👈 same as inputs */
+  height: 36px;
   padding: 0.35rem 0.75rem;
 }
 
-/* ===== DROPDOWN OPTIONS ===== */
 .form-select option {
-  background-color: #1f2937; /* dark dropdown */
+  background-color: #1f2937;
   color: #f9fafb;
-  padding: 6px 10px;         /* compact height */
+  padding: 6px 10px;
   font-size: 0.85rem;
 }
 
-/* ===== OPTION HOVER (browser support limited but ok) ===== */
-.form-select option:hover {
-  background-color: #374151;
-}
-
-/* ===== REMOVE DEFAULT WHITE FOCUS ===== */
 .form-select:focus {
   border-color: #38bdf8;
   box-shadow: 0 0 0 2px rgba(56,189,248,0.25);
   background-color: rgba(255, 255, 255, 0.15);
 }
 
-/* ===== INVALID STATE (SOFT) ===== */
 .form-select.is-invalid {
   border-color: #f87171;
   background-image: none;
 }
 
-/* ===== INVALID STATE (SOFT - ONLY AFTER TOUCH) ===== */
-/* Remove validation borders on initial load */
+/* ===== INVALID STATE (SOFT) ===== */
 input.ng-untouched.is-invalid, 
 select.ng-untouched.is-invalid, 
 textarea.ng-untouched.is-invalid {
@@ -260,7 +324,6 @@ textarea.ng-untouched.is-invalid {
   box-shadow: none !important;
 }
 
-/* Real validation border once touched */
 input.ng-touched.is-invalid, 
 select.ng-touched.is-invalid, 
 textarea.ng-touched.is-invalid {
@@ -269,8 +332,7 @@ textarea.ng-touched.is-invalid {
 
 /* =========================
    PREMIUM ADMIN UI ENHANCEMENTS
-   (Scoped classes)
-========================= */
+   ========================= */
 .ap-v-spacing {
   padding-top: 2rem;
   padding-bottom: 2rem;
@@ -307,7 +369,7 @@ textarea.ng-touched.is-invalid {
 .ap-section-header {
   border-left: 4px solid var(--accent-color);
   padding-left: 12px;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .ap-section-label {
@@ -319,24 +381,24 @@ textarea.ng-touched.is-invalid {
 }
 
 .ap-content-wrapper {
-  background: rgba(15, 23, 42, 0.45); /* darker grounding for premium feel */
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.4);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(8px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 }
 
-/* Table Readability Refinements */
+/* Compact table refinement */
 .ap-table-refinement thead th {
-  text-align: center !important; /* enterprise-grade symmetry */
-  padding: 1rem !important;
-  font-size: 0.8rem !important;
+  text-align: center !important;
+  padding: 0.75rem 1rem !important;
+  font-size: 0.75rem !important;
 }
 
 .ap-table-refinement td {
-  padding: 1.2rem 0.85rem !important;
+  padding: 0.85rem 0.85rem !important;
   vertical-align: middle;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
 }
 
 .ap-primary-cell {
@@ -357,58 +419,58 @@ textarea.ng-touched.is-invalid {
 .ap-mono-cell {
   font-family: 'Segoe UI Mono', 'Consolas', monospace;
   font-size: 0.82rem;
-  letter-spacing: 0.8px; /* 👈 improved tracking */
+  letter-spacing: 0.8px;
   color: #94a3b8 !important;
 }
 
 .ap-action-btn {
   display: inline-flex;
   align-items: center;
-  padding: 8px 18px !important;
-  border-radius: 10px !important;
+  padding: 6px 14px !important;
+  border-radius: 8px !important;
   font-weight: 600 !important;
-  font-size: 0.88rem !important;
+  font-size: 0.82rem !important;
   letter-spacing: 0.5px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   transition: all 0.2s ease !important;
 }
 
 .ap-action-btn:hover {
   transform: translateY(-1px);
-  filter: brightness(1.1);
+  filter: brightness(1.08);
 }
 
 /* ===== NEW ICON-ONLY ACTION BUTTONS ===== */
 .act-icon-btn {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 6px !important;
   background: transparent !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
   color: rgba(255, 255, 255, 0.5) !important;
   padding: 0 !important;
-  transition: all 0.2s ease !important;
+  transition: all 0.15s ease !important;
 }
 
 .act-edit-btn:hover {
   color: #ffffff !important;
   background: var(--accent-color) !important;
   border-color: var(--accent-color) !important;
-  box-shadow: 0 4px 12px rgba(26, 188, 156, 0.2);
+  box-shadow: 0 2px 8px rgba(26, 188, 156, 0.15);
 }
 
 .act-delete-btn:hover {
   color: #ffffff !important;
   background: #f87171 !important;
   border-color: #f87171 !important;
-  box-shadow: 0 4px 12px rgba(248, 113, 113, 0.2);
+  box-shadow: 0 2px 8px rgba(248, 113, 113, 0.15);
 }
 
 .act-icon-btn i {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
 
 .btn-cancel {
@@ -427,6 +489,5 @@ textarea.ng-touched.is-invalid {
   outline: none !important;
 }
 
-.table-striped > tbody > tr:hover {
-  background-color: rgba(255, 255, 255, 0.05) !important;
-}
+/* Hover effect removed - no background change on row hover */
+

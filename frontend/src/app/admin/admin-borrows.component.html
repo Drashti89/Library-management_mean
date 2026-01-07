@@ -29,13 +29,31 @@
       <span class="ap-section-label">Circulation Data</span>
     </div>
 
+    <!-- Search Input -->
+    <div class="ap-search-container">
+      <div class="input-group">
+        <span class="input-group-text ap-input-group-text">
+          <i class="bi bi-search ap-search-icon"></i>
+        </span>
+        <input
+          type="text"
+          class="form-control ap-search-input"
+          placeholder="Search by user name, email, member ID, book title, author, or status..."
+          [(ngModel)]="searchQuery"
+        />
+        <button *ngIf="searchQuery" class="btn btn-outline-secondary ap-search-clear" (click)="searchQuery = ''">
+          Clear
+        </button>
+      </div>
+    </div>
+
     <!-- Table Wrapper -->
     <div class="ap-content-wrapper p-4">
-      <div *ngIf="borrowRecords.length === 0" class="alert alert-info">
-        No borrow records found.
+      <div *ngIf="filteredBorrowRecords.length === 0" class="alert alert-info">
+        {{ searchQuery ? 'No borrow records found matching your search.' : 'No borrow records found.' }}
       </div>
 
-      <div *ngIf="borrowRecords.length > 0" class="table-responsive">
+      <div *ngIf="filteredBorrowRecords.length > 0" class="table-responsive">
         <table class="table table-striped ap-table-refinement">
           <thead>
             <tr>
@@ -51,7 +69,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let record of borrowRecords">
+            <tr *ngFor="let record of filteredBorrowRecords">
               <td class="ap-primary-cell">{{ record.user?.name }}</td>
               <td class="ap-primary-cell">{{ record.book?.title }}</td>
               <td class="ap-mono-cell">{{ record.user?.memberId }}</td>
@@ -64,12 +82,13 @@
                 </span>
               </td>
               <td class="ap-numeric-cell">
-                <span *ngIf="(record.displayFine ?? record.fine) > 0" class="ap-fine-amount">₹{{ record.displayFine ?? record.fine }}</span>
-                <span *ngIf="!(record.displayFine ?? record.fine) || (record.displayFine ?? record.fine) <= 0" class="ap-no-fine">-</span>
+                <span *ngIf="record.finePaid" class="ap-paid-label">Paid</span>
+                <span *ngIf="!record.finePaid && (record.displayFine ?? record.fine) > 0" class="ap-fine-amount">₹{{ record.displayFine ?? record.fine }}</span>
+                <span *ngIf="!record.finePaid && (!(record.displayFine ?? record.fine) || (record.displayFine ?? record.fine) <= 0)" class="ap-no-fine">-</span>
               </td>
               <td class="text-end">
                 <button
-                  *ngIf="(record.computedStatus || record.status) === 'borrowed' && !(record.finePaid)"
+                  *ngIf="(record.computedStatus || record.status) === 'borrowed' && !record.returnDate"
                   class="btn btn-sm btn-warning ap-action-btn"
                   (click)="markAsReturned(record._id)"
                 >
@@ -78,7 +97,7 @@
                 <button
                   *ngIf="(record.displayFine ?? record.fine) > 0 && !record.finePaid"
                   class="btn btn-sm btn-info ap-action-btn ms-2"
-                  (click)="payFine(record._id)"
+                  (click)="collectFine(record)"
                 >
                   Collect Fine
                 </button>

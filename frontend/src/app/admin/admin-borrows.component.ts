@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { BorrowService } from '../services';
 import { interval, Subscription } from 'rxjs';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-admin-borrows',
@@ -11,10 +12,26 @@ export class AdminBorrowsComponent implements OnInit, OnDestroy {
   borrowRecords: any[] = [];
   loading = false;
   filterStatus = '';
+  searchQuery = '';
 
   private refreshSub?: Subscription;
   // Configure per-day fine amount here or fetch from backend/config
   readonly perDayFine = 10; // currency units per day
+
+  get filteredBorrowRecords() {
+    if (!this.searchQuery.trim()) {
+      return this.borrowRecords;
+    }
+    const query = this.searchQuery.toLowerCase().trim();
+    return this.borrowRecords.filter(record =>
+      record.user?.name?.toLowerCase().includes(query) ||
+      record.user?.email?.toLowerCase().includes(query) ||
+      record.user?.memberId?.toLowerCase().includes(query) ||
+      record.book?.title?.toLowerCase().includes(query) ||
+      record.book?.author?.toLowerCase().includes(query) ||
+      (record.computedStatus || record.status)?.toLowerCase().includes(query)
+    );
+  }
 
   popupState = {
     isVisible: false,
@@ -83,19 +100,32 @@ export class AdminBorrowsComponent implements OnInit, OnDestroy {
   }
 
   payFine(borrowRecordId: string): void {
+    // Keeping for backward compatibility if used elsewhere
+    this.collectFine({ _id: borrowRecordId } as any);
+  }
+
+  collectFine(record: any): void {
+    if (!record || record.finePaid) {
+      // Already paid or invalid record, do nothing
+      return;
+    }
+
     this.triggerPopup(
       'confirm',
-      'Settle Fine',
-      'Confirm mark fine as paid for this record?',
+      'Collect Fine',
+      'Confirm collect and mark the fine as paid for this record?',
       true,
       () => {
-        this.borrowService.payFine(borrowRecordId).subscribe({
-          next: (response: any) => {
-            this.triggerPopup('success', 'Fine Paid', 'The fine settlement has been recorded.');
+        this.borrowService.payFine(record._id).subscribe({
+          next: () => {
+            // Optimistically update UI
+            record.finePaid = true;
+            this.triggerPopup('success', 'Fine Paid', 'The fine has been collected and marked as paid.');
+            // Optionally refresh from backend to keep in sync
             this.loadBorrowRecords();
           },
           error: (err: any) => {
-            this.triggerPopup('error', 'Action Failed', err.error.message || 'There was an error updating the record.');
+            this.triggerPopup('error', 'Action Failed', err.error?.message || 'There was an error updating the record.');
           }
         });
       }
