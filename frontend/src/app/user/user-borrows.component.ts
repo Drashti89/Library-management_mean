@@ -1,14 +1,18 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { BorrowService } from '../services';
+import { interval, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-user-borrows',
   templateUrl: './user-borrows.component.html',
   styleUrls: ['./user-borrows.component.css']
 })
-export class UserBorrowsComponent implements OnInit {
+export class UserBorrowsComponent implements OnInit, OnDestroy {
   borrowRecords: any[] = [];
   loading = false;
+  private refreshSub?: Subscription;
+  // Configure per-day fine amount here or fetch from backend/config
+  readonly perDayFine = 10; // currency units per day
 
   popupState = {
     isVisible: false,
@@ -31,13 +35,18 @@ export class UserBorrowsComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadBorrowRecords();
+    // Recalculate fines every hour to ensure UI updates after midnight without reload
+    this.refreshSub = interval(60 * 60 * 1000).subscribe(() => {
+      this.applyComputedFines();
+    });
   }
 
   loadBorrowRecords(): void {
     this.loading = true;
     this.borrowService.getUserBorrowRecords().subscribe({
       next: (response: any) => {
-        this.borrowRecords = response;
+        this.borrowRecords = (response || []).map((r: any) => ({ ...r }));
+        this.applyComputedFines();
         this.loading = false;
       },
       error: (err: any) => {
@@ -78,5 +87,45 @@ export class UserBorrowsComponent implements OnInit {
       default:
         return 'badge-secondary';
     }
+  }
+
+  // Compute fine using today's date if not returned, else returnDate. Only positive days count.
+  private computeFine(record: any): number {
+    if (!record || !record.dueDate) return 0;
+
+    const due = this.startOfDay(record.dueDate);
+    const today = this.startOfDay(new Date());
+
+    let effectiveEnd: Date | null = null;
+
+    if (record.returnDate) {
+      const ret = this.startOfDay(record.returnDate);
+      if (ret > due) effectiveEnd = ret; // late return
+    } else {
+      if (today > due) effectiveEnd = today; // not returned and overdue
+    }
+
+    if (!effectiveEnd) return 0;
+
+    const lateDays = Math.floor((effectiveEnd.getTime() - due.getTime()) / (1000 * 60 * 60 * 24));
+    return lateDays > 0 ? lateDays * this.perDayFine : 0;
+  }
+
+  private startOfDay(dateInput: string | number | Date): Date {
+    const d = new Date(dateInput);
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+
+  private applyComputedFines(): void {
+    this.borrowRecords = (this.borrowRecords || []).map(r => ({
+      ...r,
+      fine: this.computeFine(r),
+      // Optionally update status to overdue if not returned and past due
+      status: !r.returnDate && this.startOfDay(new Date()) > this.startOfDay(r.dueDate) ? 'overdue' : r.status
+    }));
+  }
+
+  ngOnDestroy(): void {
+    this.refreshSub?.unsubscribe();
   }
 }

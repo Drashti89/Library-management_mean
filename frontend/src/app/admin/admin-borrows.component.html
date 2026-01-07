@@ -59,20 +59,30 @@
               <td class="ap-date-cell">{{ record.dueDate | date: 'short' }}</td>
               <td class="ap-date-cell">{{ record.returnDate ? (record.returnDate | date: 'short') : '-' }}</td>
               <td>
-                <span class="badge" [ngClass]="getStatusBadgeClass(record.status)">
-                  {{ record.status }}
+                <span class="badge" [ngClass]="getStatusBadgeClass(record.computedStatus || record.status)">
+                  {{ record.computedStatus || record.status }}
                 </span>
               </td>
-              <td class="ap-numeric-cell">{{ record.fine > 0 ? '₹' + record.fine : '-' }}</td>
+              <td class="ap-numeric-cell">
+                <span *ngIf="(record.displayFine ?? record.fine) > 0" class="ap-fine-amount">₹{{ record.displayFine ?? record.fine }}</span>
+                <span *ngIf="!(record.displayFine ?? record.fine) || (record.displayFine ?? record.fine) <= 0" class="ap-no-fine">-</span>
+              </td>
               <td class="text-end">
                 <button
-                  *ngIf="record.fine > 0 && !record.finePaid"
-                  class="btn btn-sm btn-info ap-action-btn"
+                  *ngIf="(record.computedStatus || record.status) === 'borrowed' && !(record.finePaid)"
+                  class="btn btn-sm btn-warning ap-action-btn"
+                  (click)="markAsReturned(record._id)"
+                >
+                  Mark as Returned
+                </button>
+                <button
+                  *ngIf="(record.displayFine ?? record.fine) > 0 && !record.finePaid"
+                  class="btn btn-sm btn-info ap-action-btn ms-2"
                   (click)="payFine(record._id)"
                 >
-                  Mark Paid
+                  Collect Fine
                 </button>
-                <span *ngIf="record.fine === 0 || record.finePaid" class="ap-muted">-</span>
+                <span *ngIf="((record.displayFine ?? record.fine) <= 0 || record.finePaid) && (record.computedStatus || record.status) !== 'borrowed'" class="ap-muted">-</span>
               </td>
             </tr>
           </tbody>
