@@ -103,22 +103,29 @@ exports.getAllBorrowRecords = async (req, res) => {
   }
 };
 
-// Pay fine (Admin only)
-exports.payFine = async (req, res) => {
+// Collect fine (Admin only) - idempotent and validates fine
+exports.collectFine = async (req, res) => {
   try {
-    const { borrowRecordId } = req.body;
+    const { borrowId } = req.params;
 
-    const borrowRecord = await BorrowRecord.findByIdAndUpdate(
-      borrowRecordId,
-      { finePaid: true },
-      { new: true }
-    );
-
+    const borrowRecord = await BorrowRecord.findById(borrowId);
     if (!borrowRecord) {
       return res.status(404).json({ message: 'Borrow record not found' });
     }
 
-    res.status(200).json({ message: 'Fine paid successfully', borrowRecord });
+    if (borrowRecord.finePaid) {
+      return res.status(400).json({ message: 'Fine already collected', borrowRecord });
+    }
+
+    if (!borrowRecord.fine || borrowRecord.fine <= 0) {
+      return res.status(400).json({ message: 'No fine to collect', borrowRecord });
+    }
+
+    borrowRecord.finePaid = true;
+    borrowRecord.finePaidDate = new Date();
+    await borrowRecord.save();
+
+    res.status(200).json({ message: 'Fine collected successfully', borrowRecord });
   } catch (error) {
     res.status(500).json({ message: 'Server error', error: error.message });
   }

@@ -34,6 +34,9 @@ const borrowRecordSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    finePaidDate: {
+      type: Date,
+    },
     remarks: String,
   },
   { timestamps: true }
@@ -47,6 +50,11 @@ borrowRecordSchema.pre('save', async function (next) {
       const daysOverdue = Math.floor((today - this.dueDate) / (1000 * 60 * 60 * 24));
       this.fine = daysOverdue * 10; // Rs. 10 per day
     }
+  }
+  // If fine is zeroed out or status becomes returned without fine, reset finePaid flags
+  if (this.isModified('fine') && this.fine === 0) {
+    this.finePaid = false;
+    this.finePaidDate = undefined;
   }
   next();
 });

@@ -11,7 +11,7 @@ router.get('/my-records', authMiddleware, borrowController.getUserBorrowRecords)
 
 // Admin routes
 router.get('/', authMiddleware, adminMiddleware, borrowController.getAllBorrowRecords);
-router.post('/pay-fine', authMiddleware, adminMiddleware, borrowController.payFine);
+router.post('/admin/collect-fine/:borrowId', authMiddleware, adminMiddleware, borrowController.collectFine);
 router.get('/dashboard/stats', authMiddleware, adminMiddleware, borrowController.getDashboardStats);
 
 module.exports = router;

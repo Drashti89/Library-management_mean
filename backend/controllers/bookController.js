@@ -41,7 +41,7 @@ exports.getBookById = async (req, res) => {
 // Add book (Admin only)
 exports.addBook = async (req, res) => {
   try {
-    const { title, author, isbn, category, publisher, publicationYear, description, totalCopies, location } = req.body;
+    const { title, author, isbn, category, publisher, publicationYear, description, totalCopies, location, coverImage } = req.body;
 
     if (!title || !author || !category || !totalCopies) {
       return res.status(400).json({ message: 'Please provide all required fields' });
@@ -58,7 +58,7 @@ exports.addBook = async (req, res) => {
       totalCopies,
       availableCopies: totalCopies,
       location,
-      coverImage: req.file ? `/uploads/${req.file.filename}` : '',
+      coverImage: req.file ? `/uploads/${req.file.filename}` : (coverImage || ''),
     });
 
     await book.save();
@@ -90,7 +90,10 @@ exports.updateBook = async (req, res) => {
     const updateData = { ...req.body };
 
     // Remove fields that should not be updated manually or could cause errors
-    delete updateData.coverImage;
+    // If a file is uploaded, it takes precedence. Otherwise, keep coverImage from body if present.
+    if (!req.file && !updateData.coverImage) {
+        delete updateData.coverImage; 
+    }
     delete updateData._id;
     delete updateData.__v;
 
