@@ -22,12 +22,22 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow: hidden;
+  height: 100%;
+  border: none;
+  outline: none;
+}
+
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background: linear-gradient(135deg, var(--dark-blue) 0%, var(--slate) 100%);
   color: var(--light-color);
   line-height: 1.6;
   min-height: 100vh;
+  overflow-x: hidden;
+  border: none;
+  outline: none;
 }
 
 h1, h2, h3, h4, h5, h6 {

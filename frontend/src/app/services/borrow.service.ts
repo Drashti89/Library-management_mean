@@ -38,7 +38,7 @@ export class BorrowService {
   }
 
   payFine(borrowRecordId: string): Observable<any> {
-    return this.http.post(`${this.apiUrl}/pay-fine`, { borrowRecordId }, this.getHeaders());
+    return this.http.post(`${this.apiUrl}/admin/collect-fine/${borrowRecordId}`, {}, this.getHeaders());
   }
 
   getDashboardStats(): Observable<any> {

@@ -32,11 +32,11 @@ export class LoginComponent {
   onSubmit(): void {
     this.submitted = true;
     this.error = '';
-
+ 
     if (this.loginForm.invalid) {
       return;
     }
-
+ 
     this.loading = true;
     this.authService.login(this.f['email'].value, this.f['password'].value).subscribe({
       next: (response: any) => {
@@ -52,5 +52,9 @@ export class LoginComponent {
         this.loading = false;
       }
     });
+  }
+
+  navigateBack(): void {
+    this.router.navigate(['/']);
   }
 }

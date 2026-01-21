@@ -12,6 +12,8 @@ export class AppComponent {
   title = 'Library Management System';
   showSidebar: boolean = true;
   isHomePage: boolean = false;
+  isLoginPage: boolean = false;
+  isRegisterPage: boolean = false;
 
   constructor(public authService: AuthService, private router: Router) {
     // Hide sidebar on Login and Register routes
@@ -19,7 +21,9 @@ export class AppComponent {
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event: any) => {
       const url = event.urlAfterRedirects || event.url;
-      this.showSidebar = !(url.includes('/login') || url.includes('/register'));
+      this.isLoginPage = url.includes('/login');
+      this.isRegisterPage = url.includes('/register');
+      this.showSidebar = !(this.isLoginPage || this.isRegisterPage);
       this.isHomePage = (url === '/' || url.includes('/home'));
     });
   }

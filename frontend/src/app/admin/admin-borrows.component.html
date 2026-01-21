@@ -88,7 +88,7 @@
               </td>
               <td class="text-end">
                 <button
-                  *ngIf="(record.computedStatus || record.status) === 'borrowed' && !record.returnDate"
+                  *ngIf="!record.returnDate && (record.computedStatus === 'borrowed' || (record.computedStatus === 'overdue' && record.finePaid))"
                   class="btn btn-sm btn-warning ap-action-btn"
                   (click)="markAsReturned(record._id)"
                 >

@@ -69,7 +69,7 @@
               </td>
               <td class="ap-numeric-cell">
                 <span *ngIf="record.finePaid" class="ap-paid-label">Paid</span>
-                <span *ngIf="!record.finePaid && record.fine > 0" class="ap-fine-amount">₹{{ record.fine }}</span>
+                <span *ngIf="!record.finePaid && record.fine > 0" class="ap-fine-amount">Pending - ₹{{ record.fine }}</span>
                 <span *ngIf="!record.finePaid && (!record.fine || record.fine <= 0)" class="ap-no-fine">No fine</span>
               </td>
               <td class="text-end">

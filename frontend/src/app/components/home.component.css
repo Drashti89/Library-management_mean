@@ -47,9 +47,9 @@ body {
 .hero-overlay-gradient {
   position: absolute;
   top: 0; left: 0; width: 100%; height: 100%;
-  /* Dark Cinematic Overlay */
-  background: radial-gradient(circle, rgba(0,0,0,0.3) 0%, rgba(2,6,23,0.8) 100%),
-              linear-gradient(to top, #020617 0%, rgba(0,0,0,0.4) 100%);
+  /* Slightly Reduced Darkness Overlay */
+  background: radial-gradient(circle, rgba(0,0,0,0.25) 0%, rgba(2,6,23,0.7) 100%),
+              linear-gradient(to top, rgba(2,6,23,0.6) 0%, rgba(0,0,0,0.3) 100%);
   z-index: 2;
 }
 

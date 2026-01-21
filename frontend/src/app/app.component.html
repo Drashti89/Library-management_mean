@@ -1,11 +1,19 @@
-<app-navbar *ngIf="showSidebar"></app-navbar>
-<div class="sb-layout-separator" *ngIf="showSidebar && !isHomePage"></div>
+<!-- Main App Layout (hidden on login/register) -->
+<ng-container *ngIf="!isLoginPage && !isRegisterPage">
+  <app-navbar *ngIf="showSidebar"></app-navbar>
+  <div class="sb-layout-separator" *ngIf="showSidebar && !isHomePage"></div>
 
-<div class="sb-app-container" [class.home-layout]="isHomePage">
-  <app-admin-sidebar *ngIf="showSidebar && !isHomePage && authService.isLoggedIn() && authService.isAdmin()"></app-admin-sidebar>
-  <app-user-sidebar *ngIf="showSidebar && !isHomePage && authService.isLoggedIn() && !authService.isAdmin()"></app-user-sidebar>
-  
-  <div class="main-content">
-    <router-outlet></router-outlet>
+  <div class="sb-app-container" [class.home-layout]="isHomePage">
+    <app-admin-sidebar *ngIf="showSidebar && !isHomePage && authService.isLoggedIn() && authService.isAdmin()"></app-admin-sidebar>
+    <app-user-sidebar *ngIf="showSidebar && !isHomePage && authService.isLoggedIn() && !authService.isAdmin()"></app-user-sidebar>
+    
+    <div class="main-content">
+      <router-outlet></router-outlet>
+    </div>
   </div>
-</div>
+</ng-container>
+
+<!-- Login/Register Fullscreen (bypass main layout) -->
+<ng-container *ngIf="isLoginPage || isRegisterPage">
+  <router-outlet></router-outlet>
+</ng-container>

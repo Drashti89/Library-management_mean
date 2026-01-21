@@ -1,155 +1,223 @@
+/* ===== PROFESSIONAL LMS REGISTRATION WITH ICONS ===== */
+/* Full-screen background, dark overlay, clean icons, strong contrast */
+
 :host {
   display: block;
-  min-height: 100vh;
-  background-image:
-    linear-gradient(
-      rgba(15, 23, 42, 0.5),
-      rgba(15, 23, 42, 0.5)
-    ),
-    url("/assets/login.webp");
+  height: 100vh;
+  overflow: hidden;
+}
+
+.login-container-full {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ===== FULL-SCREEN LIBRARY BACKGROUND ===== */
+.login-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=2228&auto=format&fit=crop');
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat;
+  z-index: 1;
 }
 
-.container {
-  max-width: 1200px;
-  padding: 2rem 0;
+/* ===== DARK NAVY/CHARCOAL OVERLAY ===== */
+.login-overlay-dark {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(30, 41, 59, 0.9) 100%);
+  z-index: 2;
 }
 
-.auth-card {
-  border-radius: var(--border-radius) !important;
-  border: none !important;
-  box-shadow: var(--neumorphic-shadow) !important;
-  transition: var(--transition) !important;
-  background: rgba(255, 255, 255, 0.08) !important;
-  backdrop-filter: blur(10px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  overflow: hidden !important;
-  width: 100% !important;
-}
-
-.auth-card:hover {
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-  transform: translateY(-2px);
-}
-
-.auth-card-header {
-  background: linear-gradient(135deg, var(--accent-color) 0%, #16a085 100%);
-  color: white;
-  border-radius: var(--border-radius) var(--border-radius) 0 0;
-  padding: 1.5rem;
-  text-align: center;
-  box-shadow: 0 4px 12px rgba(26, 188, 156, 0.3);
-}
-
-.auth-card-header h3 {
-  font-size: 1.75rem;
-  font-weight: 600;
-  margin-bottom: 0;
-  white-space: nowrap;
-  line-height: 1.2;
-}
-
-.auth-card-body {
-  padding: 2rem !important;
-  background: rgba(255, 255, 255, 0.05) !important;
-}
-
-.form-group {
-  margin-bottom: 1.5rem;
+/* ===== CENTER-ALIGNED REGISTER FORM ===== */
+.login-form-center {
   position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 2rem;
+  max-width: 450px;
+  margin: 0 auto;
 }
 
-.form-control {
-  border-radius: 8px !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  padding: 12px 15px !important;
-  transition: var(--transition) !important;
-  background: rgba(255, 255, 255, 0.05) !important;
-  color: var(--light-color) !important;
-  box-shadow: var(--inner-shadow) !important;
-  width: 100% !important;
+/* ===== PROFESSIONAL TYPOGRAPHY ===== */
+.login-headline {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.5rem;
+  text-align: center;
 }
 
-.form-control:focus {
-  border-color: var(--accent-color);
-  box-shadow: 0 0 0 0.2rem rgba(26, 188, 156, 0.25), var(--inner-shadow);
-  outline: none;
+.login-subtitle {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.9rem;
+  color: #94a3b8; /* Muted gray */
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* ===== INPUT FIELDS WITH ICONS ===== */
+.input-group-with-icon {
+  position: relative;
+  width: 100%;
+  margin-bottom: 1.25rem;
 }
 
 .input-icon {
   position: absolute;
-  left: 15px;
+  left: 1rem;
   top: 50%;
   transform: translateY(-50%);
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 1.1rem;
+  color: #94a3b8; /* Light gray icon */
+  font-size: 1rem;
   z-index: 10;
+  transition: color 0.2s ease;
 }
 
-.btn-primary {
-  background: linear-gradient(135deg, var(--accent-color) 0%, #16a085 100%) !important;
-  border: none !important;
-  padding: 12px 20px !important;
-  font-weight: 600 !important;
-  width: 100% !important;
-  margin-top: 1.5rem !important;
-  border-radius: 8px !important;
-  font-size: 1rem !important;
-  transition: var(--transition) !important;
+.form-control-with-icon {
+  width: 100%;
+  padding: 0.9rem 1rem 0.9rem 2.8rem; /* Left padding for icon */
+  background: rgba(15, 23, 42, 0.6); /* Dark semi-transparent */
+  border: 1px solid #475569; /* Soft gray border */
+  border-radius: 4px;
+  color: white; /* White text */
+  font-size: 1rem;
+  font-weight: 400;
+  transition: all 0.2s ease;
 }
 
-.btn-primary:hover {
-  background: linear-gradient(135deg, #16a085 0%, #148f77 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(26, 188, 156, 0.3);
+.form-control-with-icon::placeholder {
+  color: #94a3b8; /* Light gray placeholder */
+  font-weight: 400;
 }
 
-a {
-  color: var(--accent-color) !important;
-  text-decoration: none !important;
-  transition: var(--transition) !important;
-  font-size: 0.95rem !important;
-  display: block !important;
-  margin-top: 1rem !important;
+/* Focus state: border turns teal with subtle glow */
+.input-group-with-icon:focus-within {
+  border-color: #1abc9c;
 }
 
-a:hover {
-  color: #16a085 !important;
-  text-decoration: underline !important;
+.form-control-with-icon:focus {
+  background: rgba(15, 23, 42, 0.7);
+  border-color: #1abc9c;
+  box-shadow: 0 0 0 2px rgba(26, 188, 156, 0.2); /* Subtle glow */
+  outline: none;
 }
 
-.text-center {
-  text-align: center !important;
+.form-control-with-icon:focus + .input-icon {
+  color: #1abc9c; /* Icon turns teal on focus */
 }
 
-.row.justify-content-center {
-  display: flex !important;
-  justify-content: center !important;
+.form-control-with-icon:-webkit-autofill,
+.form-control-with-icon:-webkit-autofill:hover,
+.form-control-with-icon:-webkit-autofill:focus,
+.form-control-with-icon:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px rgba(15, 23, 42, 0.6) inset !important;
+  -webkit-text-fill-color: white !important;
 }
 
-.col-md-5 {
-  max-width: 500px !important;
-  width: 100% !important;
+/* ===== TEAAL REGISTER BUTTON ===== */
+.btn-register-teal {
+  width: 100%;
+  padding: 0.9rem;
+  background: #1abc9c; /* Teal */
+  border: none;
+  border-radius: 6px; /* Medium border-radius */
+  color: white;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: 0.5rem;
 }
 
-.card-title {
-  font-size: 1.25rem !important;
-  font-weight: 600 !important;
-  margin-bottom: 1.5rem !important;
-  color: var(--light-color) !important;
-  text-align: center !important;
+.btn-register-teal:hover {
+  background: #16a085; /* Slightly darker teal */
 }
 
-/* For the "Library Management System" title */
-.auth-title {
-  font-size: 1.5rem !important;
-  font-weight: 600 !important;
-  color: var(--light-color) !important;
-  text-align: center !important;
-  margin-bottom: 2rem !important;
-  white-space: nowrap !important;
+.btn-register-teal:active {
+  background: #138d75;
 }
 
+.btn-register-teal:disabled {
+  background: #475569;
+  cursor: not-allowed;
+}
+
+/* ===== SIMPLE TEXT LINK ===== */
+.footer-link-teal {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.footer-link-teal a {
+  color: #1abc9c; /* Teal link */
+  text-decoration: none;
+  font-weight: 500;
+  transition: text-decoration 0.2s ease;
+}
+
+.footer-link-teal a:hover {
+  text-decoration: underline; /* Underline only on hover */
+}
+
+/* ===== ERROR ALERT ===== */
+.alert-dark {
+  background: rgba(185, 28, 28, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.alert-dark i {
+  font-size: 0.9rem;
+}
+
+/* ===== COMPACT VERTICAL SPACING ===== */
+.login-form-center {
+  gap: 0.5rem; /* Compact spacing */
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .login-headline {
+    font-size: 1.75rem;
+  }
+  
+  .login-form-center {
+    padding: 0 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-headline {
+    font-size: 1.5rem;
+  }
+  
+  .login-form-center {
+    max-width: 350px;
+  }
+}

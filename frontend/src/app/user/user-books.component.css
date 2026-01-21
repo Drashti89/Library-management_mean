@@ -145,6 +145,80 @@ host::before {
   color: #fff;
 }
 
+/* Unified Search and Category Dropdown Styles */
+.unified-control {
+  height: 48px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #f8f9fa !important;
+  backdrop-filter: blur(6px) !important;
+  padding: 12px !important;
+  font-size: 0.875rem !important;
+  transition: all 0.2s ease !important;
+}
+
+.unified-control:focus {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(26, 188, 156, 0.9) !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1) !important;
+  color: #fff !important;
+  outline: none !important;
+}
+
+.ap-input-group-text {
+  height: 48px !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-right: none !important;
+  border-radius: 12px 0 0 12px !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  padding-left: 12px !important;
+  padding-right: 8px !important;
+  transition: all 0.2s ease !important;
+}
+
+.ap-input-group-text:hover {
+  background-color: rgba(26, 188, 156, 0.1) !important;
+  border-color: #1abc9c !important;
+}
+
+.ap-search-clear {
+  height: 48px !important;
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+  border-radius: 0 12px 12px 0 !important;
+  padding: 5px 10px !important;
+  font-size: 0.8rem !important;
+  transition: all 0.2s ease !important;
+}
+
+.ap-search-clear:hover {
+  background: rgba(26, 188, 156, 0.15) !important;
+  color: #1abc9c !important;
+  border-color: #1abc9c !important;
+}
+
+.ap-select {
+  height: 48px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #f8f9fa !important;
+  backdrop-filter: blur(6px) !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  transition: all 0.2s ease !important;
+}
+
+.ap-select:focus {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(26, 188, 156, 0.9) !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1) !important;
+  color: #fff !important;
+  outline: none !important;
+}
+
 /* ===== BOOK CARD ===== */
 .card {
   background: rgba(255, 255, 255, 0.07);
