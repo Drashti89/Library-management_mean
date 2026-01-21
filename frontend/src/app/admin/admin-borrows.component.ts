@@ -86,30 +86,40 @@ get statusFilteredRecords() {
   }
 
   return this.borrowRecords.filter(
-    r => r.computedStatus === this.filterStatus.toLowerCase()
+    r => r.status === this.filterStatus
   );
 }
 
 
   markAsReturned(borrowRecordId: string): void {
-    this.triggerPopup(
-      'confirm',
-      'Mark as Returned',
-      'Confirm mark this book as returned?',
-      true,
-      () => {
-        this.borrowService.returnBook(borrowRecordId).subscribe({
+  this.triggerPopup(
+    'confirm',
+    'Return Book',
+    'Collect fine (if any) and return book?',
+    true,
+    () => {
+      this.borrowService.returnBook(borrowRecordId)
+        .subscribe({
           next: () => {
-            this.triggerPopup('success', 'Book Returned', 'The book has been marked as returned.');
+            this.triggerPopup(
+              'success',
+              'Success',
+              'Book returned and fine settled.'
+            );
             this.loadBorrowRecords();
           },
           error: (err: any) => {
-            this.triggerPopup('error', 'Action Failed', err.error?.message || 'There was an error updating the record.');
+            this.triggerPopup(
+              'error',
+              'Action Failed',
+              err.error?.message || 'There was an error updating the record.'
+            );
           }
         });
-      }
-    );
-  }
+    }
+  );
+}
+
 
   payFine(borrowRecordId: string): void {
     // Keeping for backward compatibility if used elsewhere
@@ -190,15 +200,9 @@ get statusFilteredRecords() {
   this.borrowRecords = this.allBorrowRecords.map(r => {
     const due = r?.dueDate ? this.startOfDay(r.dueDate) : null;
     const hasReturn = !!r?.returnDate;
-
-    const computedStatus = hasReturn
-      ? 'returned'
-      : (due && today > due ? 'overdue' : 'borrowed');
-
     return {
       ...r,
       displayFine: this.computeFine(r),
-      computedStatus
     };
   });
 }
