@@ -49,11 +49,11 @@
 
     <!-- Table Wrapper -->
     <div class="ap-content-wrapper p-4">
-      <div *ngIf="filteredBorrowRecords.length === 0" class="alert alert-info">
+      <div *ngIf="statusFilteredRecords.length === 0" class="alert alert-info">
         {{ searchQuery ? 'No borrow records found matching your search.' : 'No borrow records found.' }}
       </div>
 
-      <div *ngIf="filteredBorrowRecords.length > 0" class="table-responsive">
+      <div *ngIf="statusFilteredRecords.length > 0" class="table-responsive">
         <table class="table table-striped ap-table-refinement">
           <thead>
             <tr>
@@ -69,7 +69,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let record of filteredBorrowRecords">
+           <tr *ngFor="let record of statusFilteredRecords">
               <td class="ap-primary-cell">{{ record.user?.name }}</td>
               <td class="ap-primary-cell">{{ record.book?.title }}</td>
               <td class="ap-mono-cell">{{ record.user?.memberId }}</td>

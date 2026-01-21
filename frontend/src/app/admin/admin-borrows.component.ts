@@ -9,6 +9,7 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./admin-borrows.component.css']
 })
 export class AdminBorrowsComponent implements OnInit, OnDestroy {
+  allBorrowRecords: any[] = [];
   borrowRecords: any[] = [];
   loading = false;
   filterStatus = '';
@@ -62,9 +63,9 @@ export class AdminBorrowsComponent implements OnInit, OnDestroy {
 
   loadBorrowRecords(): void {
     this.loading = true;
-    this.borrowService.getAllBorrowRecords(this.filterStatus).subscribe({
+    this.borrowService.getAllBorrowRecords().subscribe({
       next: (response: any) => {
-        this.borrowRecords = (response || []).map((r: any) => ({ ...r }));
+        this.allBorrowRecords = response || [];
         this.applyComputedFines();
         this.loading = false;
       },
@@ -76,8 +77,19 @@ export class AdminBorrowsComponent implements OnInit, OnDestroy {
   }
 
   onFilterChange(): void {
-    this.loadBorrowRecords();
+  
+}
+
+get statusFilteredRecords() {
+  if (!this.filterStatus || this.filterStatus === 'all') {
+    return this.borrowRecords;
   }
+
+  return this.borrowRecords.filter(
+    r => r.computedStatus === this.filterStatus.toLowerCase()
+  );
+}
+
 
   markAsReturned(borrowRecordId: string): void {
     this.triggerPopup(
@@ -172,25 +184,30 @@ export class AdminBorrowsComponent implements OnInit, OnDestroy {
     return new Date(d.getFullYear(), d.getMonth(), d.getDate());
   }
 
-  private applyComputedFines(): void {
-    const today = this.startOfDay(new Date());
-    this.borrowRecords = (this.borrowRecords || []).map(r => {
-      const due = r?.dueDate ? this.startOfDay(r.dueDate) : null;
-      const hasReturn = !!r?.returnDate;
-      const computedStatus = hasReturn
-        ? 'returned'
-        : (due && today > due ? 'overdue' : 'borrowed');
+ private applyComputedFines(): void {
+  const today = this.startOfDay(new Date());
 
-      return {
-        ...r,
-        // Do not modify server-provided fine used by settlement; display-only value below
-        displayFine: this.computeFine(r),
-        computedStatus
-      };
-    });
-  }
+  this.borrowRecords = this.allBorrowRecords.map(r => {
+    const due = r?.dueDate ? this.startOfDay(r.dueDate) : null;
+    const hasReturn = !!r?.returnDate;
+
+    const computedStatus = hasReturn
+      ? 'returned'
+      : (due && today > due ? 'overdue' : 'borrowed');
+
+    return {
+      ...r,
+      displayFine: this.computeFine(r),
+      computedStatus
+    };
+  });
+}
+
 
   ngOnDestroy(): void {
     this.refreshSub?.unsubscribe();
   }
 }
+
+
+
