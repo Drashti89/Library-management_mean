@@ -51,7 +51,8 @@ exports.returnBook = async (req, res) => {
 
     if (today > borrowRecord.dueDate) {
       const daysOverdue = Math.floor((today - borrowRecord.dueDate) / (1000 * 60 * 60 * 24));
-      borrowRecord.fine = daysOverdue * 10;
+      borrowRecord.fine = daysOverdue * 5;
+       borrowRecord.finePaid = true; 
     }
 
     await borrowRecord.save();
@@ -68,19 +69,35 @@ exports.returnBook = async (req, res) => {
 
 // Get user's borrow records
 exports.getUserBorrowRecords = async (req, res) => {
-  try {
-    const borrowRecords = await BorrowRecord.find({ user: req.user.id })
-      .populate('book')
-      .sort('-borrowDate');
-    res.status(200).json(borrowRecords);
-  } catch (error) {
-    res.status(500).json({ message: 'Server error', error: error.message });
-  }
+    try {
+      const borrowRecords = await BorrowRecord.find({ user: req.user.id })
+        .populate('book')
+        .sort('-borrowDate');
+
+      res.status(200).json(borrowRecords);
+    } catch (error) {
+      res.status(500).json({ message: 'Server error', error: error.message });
+    }
 };
 
 // Get all borrow records (Admin only)
 exports.getAllBorrowRecords = async (req, res) => {
+  
   try {
+    const now = new Date();
+
+    await BorrowRecord.updateMany(
+      {
+        status: 'borrowed',
+        dueDate: { $lt: now },
+        $or: [
+          { returnDate: { $exists: false } },
+          { returnDate: null }
+        ]
+      },
+      { $set: { status: 'overdue' } }
+    );
+
     const { status, userId } = req.query;
     let query = {};
 
@@ -113,12 +130,67 @@ exports.collectFine = async (req, res) => {
       return res.status(404).json({ message: 'Borrow record not found' });
     }
 
+    // Log all relevant values before validation
+    const now = new Date();
+    console.log('DEBUG: Collect Fine - Initial Values');
+    console.log('borrowId:', borrowId);
+    console.log('borrowRecord:', borrowRecord);
+    console.log('borrowRecord.fine:', borrowRecord.fine);
+    console.log('borrowRecord.finePaid:', borrowRecord.finePaid);
+    console.log('borrowRecord.status:', borrowRecord.status);
+    console.log('borrowRecord.dueDate:', borrowRecord.dueDate);
+    console.log('borrowRecord.returnDate:', borrowRecord.returnDate);
+    console.log('currentDate:', now);
+
     if (borrowRecord.finePaid) {
       return res.status(400).json({ message: 'Fine already collected', borrowRecord });
     }
 
-    if (!borrowRecord.fine || borrowRecord.fine <= 0) {
-      return res.status(400).json({ message: 'No fine to collect', borrowRecord });
+    // Calculate fine if not set
+    let fine = borrowRecord.fine || 0;
+    if (fine <= 0) {
+      const today = new Date();
+      let effectiveDate = borrowRecord.returnDate || today;
+      
+      // Ensure dates are valid Date objects
+      const dueDate = new Date(borrowRecord.dueDate);
+      const effectiveDateObj = new Date(effectiveDate);
+      
+      // Fix logical precedence bug
+      if (
+        borrowRecord.fine <= 0 &&
+        (effectiveDateObj > dueDate || today > dueDate)
+      ) {
+        const daysOverdue = Math.floor((effectiveDateObj.getTime() - dueDate.getTime()) / (1000 * 60 * 60 * 24));
+        fine = daysOverdue * 10;
+        borrowRecord.fine = fine;
+        if (borrowRecord.status === 'borrowed' && !borrowRecord.returnDate) {
+          borrowRecord.status = 'overdue';
+        }
+      }
+    }
+    
+    // Persist calculated fine before validation
+    if (borrowRecord.isModified('fine') || borrowRecord.isModified('status')) {
+      await borrowRecord.save();
+    }
+
+    if (borrowRecord.fine <= 0) {
+      console.log('DEBUG: No fine to collect - fine:', borrowRecord.fine);
+      console.log('DEBUG: Conditions - fine <= 0:', borrowRecord.fine <= 0);
+      console.log('DEBUG: Conditions - returnDate > dueDate:', borrowRecord.returnDate > borrowRecord.dueDate);
+      console.log('DEBUG: Conditions - currentDate > dueDate:', now > borrowRecord.dueDate);
+      return res.status(400).json({
+        message: 'No fine to collect',
+        debug: {
+          fine: borrowRecord.fine,
+          finePaid: borrowRecord.finePaid,
+          status: borrowRecord.status,
+          dueDate: borrowRecord.dueDate,
+          returnDate: borrowRecord.returnDate,
+          currentDate: now
+        }
+      });
     }
 
     borrowRecord.finePaid = true;
@@ -138,11 +210,14 @@ exports.getDashboardStats = async (req, res) => {
     const totalUsers = await User.countDocuments({ isActive: true });
     const activeBorrows = await BorrowRecord.countDocuments({ status: 'borrowed' });
     const overdueBorrows = await BorrowRecord.countDocuments({ status: 'overdue' });
+    const returnedBorrows = await BorrowRecord.countDocuments({ status: 'returned' });
+    const totalBorrowed = activeBorrows + overdueBorrows;
 
     res.status(200).json({
       totalBooks,
       totalUsers,
-      activeBorrows,
+      totalBorrowed,
+      returnedBorrows,
       overdueBorrows,
     });
   } catch (error) {
