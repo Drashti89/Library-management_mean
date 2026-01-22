@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { AuthService } from '../services';
+import { AuthService, BorrowService } from '../services';
 
 @Component({
   selector: 'app-user-profile',
@@ -12,6 +12,11 @@ export class UserProfileComponent implements OnInit {
   loading = false;
   submitted = false;
   user: any;
+  readingHistory: any[] = [];
+  selectedBook: any = null;
+  isModalOpen = false;
+  baseUrl = 'http://localhost:5000';
+  defaultCover = 'assets/harry.jpg'; 
 
   popupState = {
     isVisible: false,
@@ -32,7 +37,8 @@ export class UserProfileComponent implements OnInit {
 
   constructor(
     private formBuilder: FormBuilder,
-    private authService: AuthService
+    private authService: AuthService,
+    private borrowService: BorrowService
   ) {
     this.profileForm = this.formBuilder.group({
       name: ['', Validators.required],
@@ -44,6 +50,7 @@ export class UserProfileComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadProfile();
+    this.loadReadingHistory();
   }
 
   loadProfile(): void {
@@ -65,6 +72,59 @@ export class UserProfileComponent implements OnInit {
       }
     });
   }
+
+  loadReadingHistory(): void {
+  this.borrowService.getUserBorrowRecords().subscribe({
+    next: (response: any) => {
+      console.log('Borrow records:', response);
+
+      this.readingHistory = (response || [])
+        .filter((record: any) => record.status === 'returned');
+
+      console.log('Reading history:', this.readingHistory);
+    },
+    error: (err: any) => {
+      console.error('Error loading reading history:', err);
+    }
+    
+
+  });
+}
+
+
+  openBookDetail(record: any): void {
+    this.selectedBook = record;
+    this.isModalOpen = true;
+  }
+
+  closeBookDetail(): void {
+    this.isModalOpen = false;
+    setTimeout(() => {
+      this.selectedBook = null;
+    }, 300); // Wait for animation
+  }
+
+  handleImageError(event: any): void {
+   // event.target.src = this.defaultCover;
+  }
+  
+  getBookCover(coverImage: string | null | undefined): string {
+    if (!coverImage) return this.defaultCover;
+    
+    // If it's already a full URL or data URI
+    if (coverImage.startsWith('http') || coverImage.startsWith('data:')) return coverImage;
+    
+    // Ensure we have the uploads prefix if it's a relative path from the backend
+    let path = coverImage;
+    if (!path.startsWith('uploads/') && !path.startsWith('/uploads/')) {
+      path = path.startsWith('/') ? `uploads${path}` : `uploads/${path}`;
+    }
+    
+    // Prepend baseUrl and ensure leading slash
+    const finalPath = path.startsWith('/') ? path : `/${path}`;
+    return `${this.baseUrl}${finalPath}`;
+  }
+
 
   onSubmit(): void {
     this.submitted = true;

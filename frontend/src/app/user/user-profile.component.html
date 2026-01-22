@@ -85,7 +85,72 @@
     </div>
   </div>
 
-  <!-- Custom Popup Overlay -->
+  <!-- Reading History Section -->
+  <div class="row justify-content-center mt-5">
+    <div class="col-md-10">
+      <div class="history-section">
+        <div class="d-flex align-items-center mb-4">
+          <i class="bi bi-journal-check history-icon me-2"></i>
+          <h3 class="history-title mb-0">Reading History</h3>
+        </div>
+
+        <div *ngIf="readingHistory.length === 0" class="empty-history text-center p-5">
+          <i class="bi bi-journals mb-3 d-block display-4 opacity-25"></i>
+          <p class="text-muted">You haven't completed any books yet.</p>
+        </div>
+
+        <div class="history-grid" *ngIf="readingHistory.length > 0">
+          <div *ngFor="let record of readingHistory" class="history-book-wrapper" (click)="openBookDetail(record)">
+             <div class="history-book-cover">
+               <img [src]="getBookCover(record.book?.coverImage)" 
+                    [alt]="record.book?.title"
+                    (error)="handleImageError($event)">
+               <div class="cover-overlay">
+                 <i class="bi bi-eye-fill"></i>
+               </div>
+             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Book Detail Modal -->
+  <div class="history-modal-overlay" [class.active]="isModalOpen" (click)="closeBookDetail()">
+    <div class="history-modal-content" (click)="$event.stopPropagation()">
+      <button class="modal-close-btn" (click)="closeBookDetail()">
+        <i class="bi bi-x"></i>
+      </button>
+      
+      <div class="modal-body-custom" *ngIf="selectedBook">
+        <div class="modal-cover-section">
+          <img [src]="getBookCover(selectedBook.book?.coverImage)" 
+               [alt]="selectedBook.book?.title"
+               (error)="handleImageError($event)"
+               class="large-cover">
+        </div>
+        <div class="modal-info-section">
+          <span class="status-badge">Completed</span>
+          <h2 class="book-title">{{ selectedBook.book?.title }}</h2>
+          <p class="book-author">by {{ selectedBook.book?.author }}</p>
+          
+          <div class="history-details mt-4">
+            <div class="detail-item">
+              <span class="detail-label">Borrowed on</span>
+              <span class="detail-value">{{ selectedBook.borrowDate | date:'mediumDate' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label">Returned on</span>
+              <span class="detail-value">{{ selectedBook.returnDate | date:'mediumDate' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Custom Popup Overlay (Existing) -->
   <div class="ui-popup-overlay" *ngIf="popupState.isVisible">
     <div class="ui-popup-box">
       <i class="bi ui-popup-icon" [ngClass]="{
@@ -101,4 +166,4 @@
       </div>
     </div>
   </div>
-</div>
+

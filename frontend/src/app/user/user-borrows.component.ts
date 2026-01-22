@@ -46,7 +46,11 @@ export class UserBorrowsComponent implements OnInit, OnDestroy {
     this.loading = true;
     this.borrowService.getUserBorrowRecords().subscribe({
       next: (response: any) => {
-        this.borrowRecords = (response || []).map((r: any) => ({ ...r }));
+        this.borrowRecords = (response || [])
+          // ❌ hide returned books
+          .filter((r: any) => r.status !== 'returned')
+          .map((r: any) => ({ ...r }));
+
         this.applyComputedFines();
         this.loading = false;
       },
